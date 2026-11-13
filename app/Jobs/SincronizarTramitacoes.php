@@ -24,7 +24,7 @@ class SincronizarTramitacoes implements ShouldBeUnique, ShouldQueue
 
     public int $tries = 1;
 
-    public int $timeout = 1800;
+    public int $timeout = 1200;
 
     public int $uniqueFor = 3600;
 
