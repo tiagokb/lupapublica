@@ -20,6 +20,7 @@ class DeputadoFactory extends Factory
         return [
             'id' => fake()->unique()->numberBetween(100000, 999999),
             'nome' => fake()->name(),
+            'nome_busca' => fn (array $atributos): string => Deputado::normalizarParaBusca($atributos['nome']),
             'sigla_partido' => fake()->randomElement(['PT', 'PL', 'MDB', 'PSD', 'UNIÃO', 'PP']),
             'sigla_uf' => fake()->randomElement(['SP', 'RJ', 'MG', 'BA', 'RS', 'PR']),
             'id_legislatura' => 57,

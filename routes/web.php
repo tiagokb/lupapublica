@@ -2,4 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+Route::livewire('/', 'pages::home')->name('home');
+
+Route::livewire('/deputados/{deputado}', 'pages::deputados.show')->name('deputados.show');

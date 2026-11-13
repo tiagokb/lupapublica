@@ -46,6 +46,14 @@ class Proposicao extends Model
     use HasFactory;
 
     /**
+     * Tipos que mudam leis ou a Constituição. Os demais (requerimentos,
+     * indicações etc.) são rotina interna e ficam fora dos destaques do site.
+     *
+     * @var list<string>
+     */
+    public const array TIPOS_PRINCIPAIS = ['PL', 'PLP', 'PEC', 'MPV', 'PDL'];
+
+    /**
      * @return HasMany<ProposicaoAutor, $this>
      */
     public function autores(): HasMany
@@ -59,6 +67,24 @@ class Proposicao extends Model
     public function votacoes(): BelongsToMany
     {
         return $this->belongsToMany(Votacao::class, 'votacao_proposicao')->withTimestamps();
+    }
+
+    /**
+     * @param  Builder<Proposicao>  $query
+     * @return Builder<Proposicao>
+     */
+    #[Scope]
+    protected function principais(Builder $query): Builder
+    {
+        return $query->whereIn('sigla_tipo', self::TIPOS_PRINCIPAIS);
+    }
+
+    /**
+     * Página da proposição no portal da Câmara.
+     */
+    public function urlNaCamara(): string
+    {
+        return "https://www.camara.leg.br/propostas-legislativas/{$this->id}";
     }
 
     /**

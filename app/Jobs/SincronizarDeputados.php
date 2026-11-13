@@ -42,6 +42,7 @@ class SincronizarDeputados implements ShouldBeUnique, ShouldQueue
             ->map(fn (array $deputado): array => [
                 'id' => (int) $deputado['id'],
                 'nome' => $deputado['nome'],
+                'nome_busca' => Deputado::normalizarParaBusca($deputado['nome']),
                 'sigla_partido' => $deputado['siglaPartido'] ?: null,
                 'sigla_uf' => $deputado['siglaUf'] ?: null,
                 'id_legislatura' => (int) $deputado['idLegislatura'],
@@ -53,7 +54,7 @@ class SincronizarDeputados implements ShouldBeUnique, ShouldQueue
         DB::transaction(function () use ($registros): void {
             $registros->chunk(500)->each(function ($lote): void {
                 Deputado::upsert($lote->values()->all(), uniqueBy: ['id'], update: [
-                    'nome', 'sigla_partido', 'sigla_uf', 'id_legislatura', 'url_foto', 'email', 'em_exercicio',
+                    'nome', 'nome_busca', 'sigla_partido', 'sigla_uf', 'id_legislatura', 'url_foto', 'email', 'em_exercicio',
                 ]);
             });
 
