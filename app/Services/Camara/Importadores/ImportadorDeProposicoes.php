@@ -28,6 +28,7 @@ class ImportadorDeProposicoes implements ImportadorDeArquivo
                 'data_apresentacao' => $linha['dataApresentacao'],
                 'url_inteiro_teor' => $linha['urlInteiroTeor'],
                 'status_data_hora' => $linha['ultimoStatus_dataHora'],
+                'status_sequencia' => $this->id($linha['ultimoStatus_sequencia']),
                 'status_sigla_orgao' => $linha['ultimoStatus_siglaOrgao'],
                 'status_regime' => $linha['ultimoStatus_regime'],
                 'status_descricao_tramitacao' => $linha['ultimoStatus_descricaoTramitacao'],

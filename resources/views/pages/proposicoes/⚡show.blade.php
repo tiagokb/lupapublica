@@ -2,6 +2,7 @@
 
 use App\Models\Proposicao;
 use App\Models\ProposicaoAutor;
+use App\Models\Tramitacao;
 use App\Models\Votacao;
 use App\Models\Voto;
 use Illuminate\Database\Eloquent\Collection;
@@ -21,9 +22,16 @@ new class extends Component
     public Proposicao $proposicao;
 
     /**
+     * Quantos passos da tramitação aparecem antes de o visitante pedir o histórico completo.
+     */
+    public const int PASSOS_VISIVEIS = 8;
+
+    /**
      * Votação cuja lista de deputados está aberta (carregada sob demanda).
      */
     public ?string $votacaoAberta = null;
+
+    public bool $historicoCompleto = false;
 
     public function render(): mixed
     {
@@ -42,6 +50,26 @@ new class extends Component
         }
 
         $this->votacaoAberta = $this->votacoes->contains('id', $votacaoId) ? $votacaoId : null;
+    }
+
+    /**
+     * Passos da tramitação, do mais recente para o mais antigo.
+     *
+     * @return Collection<int, Tramitacao>
+     */
+    #[Computed]
+    public function tramitacoes(): Collection
+    {
+        return $this->proposicao->tramitacoes()
+            ->orderByDesc('sequencia')
+            ->when(! $this->historicoCompleto, fn ($query) => $query->limit(self::PASSOS_VISIVEIS))
+            ->get();
+    }
+
+    #[Computed]
+    public function totalDeTramitacoes(): int
+    {
+        return $this->proposicao->tramitacoes()->count();
     }
 
     /**
@@ -202,6 +230,55 @@ new class extends Component
             @endif
         @else
             <p class="mt-2 text-stone-600 dark:text-stone-400">Situação ainda não disponível.</p>
+        @endif
+    </section>
+
+    {{-- Linha do tempo --}}
+    <section class="flex flex-col gap-4" aria-labelledby="titulo-tramitacao">
+        <div>
+            <h2 id="titulo-tramitacao" class="text-xl font-semibold tracking-tight">Linha do tempo</h2>
+            <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">Por onde a proposição passou, do passo mais recente para o mais antigo.</p>
+        </div>
+
+        @if ($proposicao->tramitacoes_ate_sequencia === null)
+            <p class="text-stone-600 dark:text-stone-400">A linha do tempo desta proposição ainda está sendo carregada. Volte mais tarde.</p>
+        @elseif ($this->totalDeTramitacoes === 0)
+            <p class="text-stone-600 dark:text-stone-400">A Câmara não informou nenhum passo de tramitação.</p>
+        @else
+            <ol class="relative flex flex-col gap-5 border-l border-stone-200 pl-5 dark:border-stone-800">
+                @foreach ($this->tramitacoes as $passo)
+                    <li wire:key="tramitacao-{{ $passo->id }}" class="relative">
+                        <span class="absolute top-1.5 -left-[25px] size-2.5 rounded-full bg-emerald-600 ring-4 ring-stone-50 dark:bg-emerald-500 dark:ring-stone-950" aria-hidden="true"></span>
+                        <p class="text-xs text-stone-500 dark:text-stone-400">
+                            @if ($passo->data_hora)
+                                <time datetime="{{ $passo->data_hora->toIso8601String() }}">{{ $passo->data_hora->format('d/m/Y') }}</time>
+                            @endif
+                            @if ($passo->sigla_orgao)
+                                · {{ $passo->sigla_orgao === 'PLEN' ? 'Plenário' : $passo->sigla_orgao }}
+                            @endif
+                        </p>
+                        @if ($passo->descricao_tramitacao)
+                            <p class="mt-0.5 font-medium">{{ $passo->descricao_tramitacao }}</p>
+                        @endif
+                        @if ($passo->despacho)
+                            <p class="mt-1 text-sm leading-relaxed text-stone-600 dark:text-stone-400">{{ Str::limit($passo->despacho, 400) }}</p>
+                        @endif
+                        @if ($passo->url)
+                            <a href="{{ $passo->url }}" target="_blank" rel="noopener" class="mt-1 inline-block text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">Ver documento</a>
+                        @endif
+                    </li>
+                @endforeach
+            </ol>
+
+            @if ($this->totalDeTramitacoes > self::PASSOS_VISIVEIS)
+                <button
+                    type="button"
+                    wire:click="$toggle('historicoCompleto')"
+                    class="self-start text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                >
+                    {{ $historicoCompleto ? 'Mostrar só os passos mais recentes' : "Ver o histórico completo ({$this->totalDeTramitacoes} passos)" }}
+                </button>
+            @endif
         @endif
     </section>
 

@@ -29,6 +29,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $data_apresentacao
  * @property string|null $url_inteiro_teor
  * @property Carbon|null $status_data_hora
+ * @property int|null $status_sequencia
  * @property string|null $status_sigla_orgao
  * @property string|null $status_regime
  * @property string|null $status_descricao_tramitacao
@@ -36,6 +37,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $status_despacho
  * @property string|null $status_apreciacao
  * @property Carbon|null $sincronizada_em
+ * @property int|null $tramitacoes_ate_sequencia
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -62,6 +64,14 @@ class Proposicao extends Model
     }
 
     /**
+     * @return HasMany<Tramitacao, $this>
+     */
+    public function tramitacoes(): HasMany
+    {
+        return $this->hasMany(Tramitacao::class);
+    }
+
+    /**
      * @return BelongsToMany<Votacao, $this>
      */
     public function votacoes(): BelongsToMany
@@ -77,6 +87,22 @@ class Proposicao extends Model
     protected function principais(Builder $query): Builder
     {
         return $query->whereIn('sigla_tipo', self::TIPOS_PRINCIPAIS);
+    }
+
+    /**
+     * Proposições cuja linha do tempo nunca foi baixada ou ficou para trás do
+     * último passo informado pela Câmara.
+     *
+     * @param  Builder<Proposicao>  $query
+     * @return Builder<Proposicao>
+     */
+    #[Scope]
+    protected function comTramitacaoDesatualizada(Builder $query): Builder
+    {
+        return $query->where(function (Builder $query): void {
+            $query->whereNull('tramitacoes_ate_sequencia')
+                ->orWhereColumn('tramitacoes_ate_sequencia', '<', 'status_sequencia');
+        });
     }
 
     /**

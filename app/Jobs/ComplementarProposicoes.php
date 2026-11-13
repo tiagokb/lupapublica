@@ -56,6 +56,7 @@ class ComplementarProposicoes implements ShouldBeUnique, ShouldQueue
                     'data_apresentacao' => $dados['dataApresentacao'] ?: null,
                     'url_inteiro_teor' => $dados['urlInteiroTeor'] ?: null,
                     'status_data_hora' => $status['dataHora'] ?? null,
+                    'status_sequencia' => isset($status['sequencia']) ? (int) $status['sequencia'] : null,
                     'status_sigla_orgao' => $status['siglaOrgao'] ?? null,
                     'status_regime' => $status['regime'] ?? null,
                     'status_descricao_tramitacao' => $status['descricaoTramitacao'] ?? null,

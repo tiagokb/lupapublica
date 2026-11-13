@@ -111,6 +111,7 @@ it('imports proposições with their latest status and completes partial records
     expect(Proposicao::count())->toBe(1)
         ->and($proposicao->ementa)->toStartWith('Altera o Decreto-Lei nº 667')
         ->and($proposicao->status_descricao_situacao)->toBe('Aguardando Apreciação pelo Senado Federal')
+        ->and($proposicao->status_sequencia)->toBe(150)
         ->and($proposicao->url_inteiro_teor)->toStartWith('https://www.camara.leg.br/proposicoesWeb/')
         ->and($proposicao->sincronizada_em)->not->toBeNull();
 });

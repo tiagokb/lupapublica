@@ -44,4 +44,6 @@ return [
 
     'proposicoes_por_complemento' => (int) env('CAMARA_PROPOSICOES_POR_COMPLEMENTO', 200),
 
+    'tramitacoes_por_execucao' => (int) env('CAMARA_TRAMITACOES_POR_EXECUCAO', 1500),
+
 ];

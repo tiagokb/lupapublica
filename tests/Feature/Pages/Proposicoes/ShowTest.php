@@ -3,6 +3,7 @@
 use App\Models\Deputado;
 use App\Models\Proposicao;
 use App\Models\ProposicaoAutor;
+use App\Models\Tramitacao;
 use App\Models\Votacao;
 use App\Models\Voto;
 use Livewire\Livewire;
@@ -128,4 +129,35 @@ it('lists the yes and no votes before the other options', function () {
     Livewire::test('pages::proposicoes.show', ['proposicao' => $proposicao])
         ->call('alternarVotos', $votacao->id)
         ->assertSeeInOrder(['Quem Apoiou', 'Quem Rejeitou', 'Quem Absteve']);
+});
+
+it('shows the most recent steps of the timeline first', function () {
+    $proposicao = Proposicao::factory()->create(['tramitacoes_ate_sequencia' => 2]);
+    Tramitacao::factory()->for($proposicao)->create(['sequencia' => 1, 'descricao_tramitacao' => 'Apresentacao do projeto']);
+    Tramitacao::factory()->for($proposicao)->create(['sequencia' => 2, 'descricao_tramitacao' => 'Remessa ao Senado']);
+
+    Livewire::test('pages::proposicoes.show', ['proposicao' => $proposicao])
+        ->assertSeeInOrder(['Remessa ao Senado', 'Apresentacao do projeto'])
+        ->assertDontSee('Ver o histórico completo');
+});
+
+it('shows the full timeline only after the visitor asks', function () {
+    $proposicao = Proposicao::factory()->create(['tramitacoes_ate_sequencia' => 10]);
+    Tramitacao::factory()->for($proposicao)->create(['sequencia' => 1, 'descricao_tramitacao' => 'Primeiro passo']);
+    foreach (range(2, 10) as $sequencia) {
+        Tramitacao::factory()->for($proposicao)->create(['sequencia' => $sequencia, 'descricao_tramitacao' => "Passo {$sequencia}"]);
+    }
+
+    Livewire::test('pages::proposicoes.show', ['proposicao' => $proposicao])
+        ->assertDontSee('Primeiro passo')
+        ->assertSee('Ver o histórico completo (10 passos)')
+        ->toggle('historicoCompleto')
+        ->assertSee('Primeiro passo');
+});
+
+it('tells the visitor when the timeline has not been loaded yet', function () {
+    $proposicao = Proposicao::factory()->create(['tramitacoes_ate_sequencia' => null]);
+
+    Livewire::test('pages::proposicoes.show', ['proposicao' => $proposicao])
+        ->assertSee('A linha do tempo desta proposição ainda está sendo carregada.');
 });

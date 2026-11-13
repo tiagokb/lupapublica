@@ -84,6 +84,31 @@ class CamaraApi
     }
 
     /**
+     * Histórico completo de tramitação de uma proposição, do primeiro ao último passo.
+     *
+     * Este endpoint não é paginado e rejeita o parâmetro `itens` (HTTP 400).
+     * Retorna null se a proposição não existir na API.
+     *
+     * @return list<array<string, mixed>>|null
+     */
+    public function tramitacoesDaProposicao(int $id): ?array
+    {
+        $resposta = $this->cliente()->get("/proposicoes/{$id}/tramitacoes");
+
+        if ($resposta->notFound()) {
+            return null;
+        }
+
+        $dados = $resposta->throw()->json('dados');
+
+        if (! is_array($dados) || ! array_is_list($dados)) {
+            throw new UnexpectedValueException("Resposta inesperada da API da Câmara para as tramitações da proposição {$id}.");
+        }
+
+        return $dados;
+    }
+
+    /**
      * Percorre a paginação seguindo o link "next" devolvido pela API.
      *
      * @param  array<string, mixed>  $parametros

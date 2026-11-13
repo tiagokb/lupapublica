@@ -1,6 +1,7 @@
 <?php
 
 use App\Jobs\ComplementarProposicoes;
+use App\Jobs\SincronizarTramitacoes;
 use Illuminate\Support\Facades\Schedule;
 
 /*
@@ -16,5 +17,10 @@ Schedule::command('camara:sincronizar')
 
 Schedule::job(new ComplementarProposicoes)
     ->hourly()
+    ->withoutOverlapping()
+    ->onOneServer();
+
+Schedule::job(new SincronizarTramitacoes)
+    ->hourlyAt(30)
     ->withoutOverlapping()
     ->onOneServer();

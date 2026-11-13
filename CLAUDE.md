@@ -37,15 +37,22 @@ deputado, além da tramitação das proposições.
   completa.
 - **API**: deputados e partidos a cada execução. `ComplementarProposicoes`
   roda de hora em hora e completa as proposições parciais (criadas a partir de
-  votações sobre proposições anteriores a `camara.ano_inicial`), em lotes de
-  `camara.proposicoes_por_complemento`.
+  votações sobre proposições anteriores a `camara.ano_inicial`), com detalhes e
+  autores, em lotes de `camara.proposicoes_por_complemento`.
+- **Tramitações** (linha do tempo): `SincronizarTramitacoes` roda de hora em
+  hora (minuto 30), só para as proposições principais (PL, PLP, PEC, MPV, PDL)
+  em que `tramitacoes_ate_sequencia` é menor que `status_sequencia` (o último
+  passo informado pelo arquivo anual). Processa as mais recentes primeiro, em
+  lotes de `camara.tramitacoes_por_execucao`, e substitui a lista inteira da
+  proposição. Os endpoints `/autores` e `/tramitacoes` da API não são paginados
+  e devolvem HTTP 400 se receberem `itens`.
 - As importações são idempotentes: upsert por chave natural. Despesas não têm
   chave estável, então o ano é substituído inteiro numa transação.
 - Não há chaves estrangeiras entre os ids da Câmara (deputado, proposição,
   votação), porque cada arquivo chega independente e fora de ordem. Os índices
   existem.
-- Agendamento em `routes/console.php`: 8h e 20h, mais o complemento de hora em
-  hora. Datas da Câmara vêm no horário de Brasília sem fuso, por isso
+- Agendamento em `routes/console.php`: arquivos às 8h e 20h; complemento e
+  tramitações de hora em hora. Datas da Câmara vêm no horário de Brasília sem fuso, por isso
   `app.timezone` é `America/Sao_Paulo`.
 - Exemplos: `--ano=2025 --arquivo=votacoesVotos --forcar` ou `--agora`
   (executa sem fila).
