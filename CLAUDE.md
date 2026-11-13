@@ -27,9 +27,34 @@ deputado, além da tramitação das proposições.
   Por isso os dados são importados pro nosso banco por jobs agendados, e o site
   lê do banco, nunca da API em tempo de requisição.
 
+## Sincronização dos dados (`php artisan camara:sincronizar`)
+
+- **Arquivos anuais** (`App\Enums\ArquivoCamara`): proposições, autores,
+  votações, votação×proposição, votos e cota parlamentar. A Câmara regenera
+  esses arquivos de madrugada. O job `SincronizarArquivoAnual` faz um HEAD e só
+  baixa e reimporta se ETag, Last-Modified ou tamanho mudaram (controle em
+  `arquivos_sincronizados`). A versão só é gravada depois de uma importação
+  completa.
+- **API**: deputados e partidos a cada execução. `ComplementarProposicoes`
+  roda de hora em hora e completa as proposições parciais (criadas a partir de
+  votações sobre proposições anteriores a `camara.ano_inicial`), em lotes de
+  `camara.proposicoes_por_complemento`.
+- As importações são idempotentes: upsert por chave natural. Despesas não têm
+  chave estável, então o ano é substituído inteiro numa transação.
+- Não há chaves estrangeiras entre os ids da Câmara (deputado, proposição,
+  votação), porque cada arquivo chega independente e fora de ordem. Os índices
+  existem.
+- Agendamento em `routes/console.php`: 8h e 20h, mais o complemento de hora em
+  hora. Datas da Câmara vêm no horário de Brasília sem fuso, por isso
+  `app.timezone` é `America/Sao_Paulo`.
+- Exemplos: `--ano=2025 --arquivo=votacoesVotos --forcar` ou `--agora`
+  (executa sem fila).
+
 ## Ambiente local
 
 - PostgreSQL 18 via `docker compose up -d` (`compose.yaml`, container `lupa-pgsql`).
-- `composer run dev` sobe o servidor, a fila, os logs e o Vite.
+- `composer run dev` sobe o servidor, a fila, os logs e o Vite. O agendador
+  não sobe junto: use `php artisan schedule:work` para testar a rotina.
+- Primeira carga: `php artisan camara:sincronizar --agora` (~2 min por ano).
 - Depois de clonar: `php artisan boost:update` regenera `AGENTS.md` e
   `.claude/skills/` a partir do `boost.json` (esses arquivos não são versionados).

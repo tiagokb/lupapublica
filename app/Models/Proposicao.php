@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\ProposicaoFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
+
+/**
+ * Proposição (PL, PEC, MPV etc.). Os campos `status_*` são o último passo da tramitação.
+ *
+ * `sincronizada_em` nulo indica um registro parcial, criado a partir de uma votação,
+ * que ainda precisa ser completado pela API.
+ *
+ * @property int $id
+ * @property string $sigla_tipo
+ * @property int $numero
+ * @property int $ano
+ * @property string|null $descricao_tipo
+ * @property string|null $ementa
+ * @property string|null $ementa_detalhada
+ * @property string|null $keywords
+ * @property Carbon|null $data_apresentacao
+ * @property string|null $url_inteiro_teor
+ * @property Carbon|null $status_data_hora
+ * @property string|null $status_sigla_orgao
+ * @property string|null $status_regime
+ * @property string|null $status_descricao_tramitacao
+ * @property string|null $status_descricao_situacao
+ * @property string|null $status_despacho
+ * @property string|null $status_apreciacao
+ * @property Carbon|null $sincronizada_em
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
+#[Table(name: 'proposicoes', incrementing: false)]
+class Proposicao extends Model
+{
+    /** @use HasFactory<ProposicaoFactory> */
+    use HasFactory;
+
+    /**
+     * @return HasMany<ProposicaoAutor, $this>
+     */
+    public function autores(): HasMany
+    {
+        return $this->hasMany(ProposicaoAutor::class);
+    }
+
+    /**
+     * @return BelongsToMany<Votacao, $this>
+     */
+    public function votacoes(): BelongsToMany
+    {
+        return $this->belongsToMany(Votacao::class, 'votacao_proposicao')->withTimestamps();
+    }
+
+    /**
+     * Proposições que precisam ser buscadas na API: as parciais (criadas a partir
+     * de uma votação) e as anteriores aos arquivos importados que foram votadas
+     * depois da última sincronização.
+     *
+     * @param  Builder<Proposicao>  $query
+     * @return Builder<Proposicao>
+     */
+    #[Scope]
+    protected function pendentesDeComplemento(Builder $query, int $anoInicialDosArquivos): Builder
+    {
+        return $query->where(function (Builder $query) use ($anoInicialDosArquivos): void {
+            $query->whereNull('sincronizada_em')
+                ->orWhere(function (Builder $query) use ($anoInicialDosArquivos): void {
+                    $query->where('ano', '<', $anoInicialDosArquivos)
+                        ->whereHas('votacoes', function (Builder $query): void {
+                            $query->whereColumn('votacoes.data', '>', 'proposicoes.sincronizada_em');
+                        });
+                });
+        });
+    }
+
+    /**
+     * Identificação usada pela Câmara, por exemplo "PL 2475/2025".
+     */
+    public function identificacao(): string
+    {
+        return "{$this->sigla_tipo} {$this->numero}/{$this->ano}";
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'data_apresentacao' => 'datetime',
+            'status_data_hora' => 'datetime',
+            'sincronizada_em' => 'datetime',
+        ];
+    }
+}

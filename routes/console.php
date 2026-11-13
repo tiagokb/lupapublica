@@ -1,8 +1,20 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use App\Jobs\ComplementarProposicoes;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+/*
+| A Câmara regenera os arquivos anuais de madrugada (entre 3h e 5h, horário de
+| Brasília). A verificação é barata, só um HEAD por arquivo, e só o que mudou
+| é baixado. Por isso rodamos duas vezes ao dia: a segunda execução cobre
+| falhas da primeira.
+*/
+Schedule::command('camara:sincronizar')
+    ->twiceDailyAt(8, 20)
+    ->withoutOverlapping()
+    ->onOneServer();
+
+Schedule::job(new ComplementarProposicoes)
+    ->hourly()
+    ->withoutOverlapping()
+    ->onOneServer();

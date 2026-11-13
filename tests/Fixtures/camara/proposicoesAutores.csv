@@ -1,0 +1,3 @@
+﻿"idProposicao";"uriProposicao";"idDeputadoAutor";"uriAutor";"codTipoAutor";"tipoAutor";"nomeAutor";"siglaPartidoAutor";"uriPartidoAutor";"siglaUFAutor";"ordemAssinatura";"proponente"
+"2653544";"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2653544";"74856";"https://dadosabertos.camara.leg.br/api/v2/deputados/74856";"10000";"Deputado(a)";"Laura Carneiro";"PSD";"https://dadosabertos.camara.leg.br/api/v2/partidos/36834";"RJ";"1";"1"
+"2653543";"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2653543";"220695";"https://dadosabertos.camara.leg.br/api/v2/deputados/220695";"10000";"Deputado(a)";"Rogéria Santos";"REPUBLIC";"";"BA";"1";"1"
