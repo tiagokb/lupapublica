@@ -39,6 +39,7 @@ it('completes partial proposições with the API details', function () {
     config(['camara.ano_inicial' => 2023]);
     $parcial = Proposicao::factory()->create(['id' => 104333, 'ementa' => null, 'url_inteiro_teor' => null, 'sincronizada_em' => null]);
     Http::fake([
+        'dadosabertos.camara.leg.br/api/v2/proposicoes/104333/autores*' => Http::response(['dados' => [], 'links' => []]),
         'dadosabertos.camara.leg.br/api/v2/proposicoes/104333' => Http::response(['dados' => proposicaoDaApi(104333)]),
     ]);
 
@@ -71,6 +72,7 @@ it('refreshes an old proposição voted after its last synchronization', functio
     $antiga = Proposicao::factory()->create(['id' => 104333, 'ano' => 2003, 'sincronizada_em' => '2026-01-10 10:00:00']);
     $antiga->votacoes()->attach(Votacao::factory()->create(['data' => '2026-05-13']));
     Http::fake([
+        'dadosabertos.camara.leg.br/api/v2/proposicoes/104333/autores*' => Http::response(['dados' => [], 'links' => []]),
         'dadosabertos.camara.leg.br/api/v2/proposicoes/104333' => Http::response(['dados' => proposicaoDaApi(104333)]),
     ]);
 
@@ -97,6 +99,7 @@ it('requests at most the configured number of proposições per run', function (
     config(['camara.proposicoes_por_complemento' => 2]);
     Proposicao::factory()->count(3)->create(['sincronizada_em' => null]);
     Http::fake([
+        'dadosabertos.camara.leg.br/api/v2/proposicoes/*/autores*' => Http::response(['dados' => [], 'links' => []]),
         'dadosabertos.camara.leg.br/api/v2/proposicoes/*' => fn (Request $request) => Http::response([
             'dados' => proposicaoDaApi((int) basename($request->url())),
         ]),
@@ -104,6 +107,33 @@ it('requests at most the configured number of proposições per run', function (
 
     dispatch_sync(new ComplementarProposicoes);
 
-    Http::assertSentCount(2);
+    expect(Http::recorded(fn (Request $request): bool => ! str_contains($request->url(), '/autores')))->toHaveCount(2);
     expect(Proposicao::query()->whereNull('sincronizada_em')->count())->toBe(1);
+});
+
+it('stores the authors of a completed proposição and links deputies by id', function () {
+    Http::preventStrayRequests();
+    $parcial = Proposicao::factory()->create(['id' => 2196833, 'sincronizada_em' => null]);
+    Http::fake([
+        'dadosabertos.camara.leg.br/api/v2/proposicoes/2196833/autores*' => Http::response([
+            'dados' => [
+                ['uri' => 'https://dadosabertos.camara.leg.br/api/v2/deputados/178975', 'nome' => 'Baleia Rossi', 'tipo' => 'Deputado(a)', 'ordemAssinatura' => 1, 'proponente' => 1],
+                ['uri' => 'https://dadosabertos.camara.leg.br/api/v2/orgaos/78', 'nome' => 'Senado Federal', 'tipo' => 'Órgão do Poder Legislativo', 'ordemAssinatura' => 2, 'proponente' => 0],
+            ],
+            'links' => [],
+        ]),
+        'dadosabertos.camara.leg.br/api/v2/proposicoes/2196833' => Http::response(['dados' => proposicaoDaApi(2196833)]),
+    ]);
+
+    dispatch_sync(new ComplementarProposicoes);
+
+    $autores = $parcial->autores()->orderBy('ordem_assinatura')->get();
+
+    expect($autores)->toHaveCount(2)
+        ->and($autores[0]->deputado_id)->toBe(178975)
+        ->and($autores[0]->proponente)->toBeTrue()
+        ->and($autores[1]->deputado_id)->toBeNull()
+        ->and($autores[1]->nome)->toBe('Senado Federal');
+
+    Http::assertSent(fn (Request $request): bool => $request->url() === 'https://dadosabertos.camara.leg.br/api/v2/proposicoes/2196833/autores');
 });

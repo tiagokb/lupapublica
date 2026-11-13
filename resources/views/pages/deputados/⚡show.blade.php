@@ -254,7 +254,7 @@ new class extends Component
                             </p>
                             @foreach ($voto->votacao?->proposicoes ?? [] as $proposicao)
                                 <p wire:key="voto-{{ $voto->id }}-proposicao-{{ $proposicao->id }}" class="mt-1 font-medium">
-                                    <a href="{{ $proposicao->urlNaCamara() }}" target="_blank" rel="noopener" class="hover:underline">{{ $proposicao->identificacao() }}</a>
+                                    <a href="{{ route('proposicoes.show', $proposicao) }}" wire:navigate class="hover:underline">{{ $proposicao->identificacao() }}</a>
                                     @if ($proposicao->ementa)
                                         <span class="font-normal text-stone-600 dark:text-stone-400">· {{ Str::limit($proposicao->ementa, 160) }}</span>
                                     @endif

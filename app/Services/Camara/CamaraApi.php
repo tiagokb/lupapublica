@@ -8,6 +8,7 @@ use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Throwable;
+use UnexpectedValueException;
 
 /**
  * Cliente da API REST de Dados Abertos da Câmara (somente leitura).
@@ -65,6 +66,24 @@ class CamaraApi
     }
 
     /**
+     * Autores de uma proposição, na ordem de assinatura.
+     *
+     * Este endpoint não é paginado e rejeita o parâmetro `itens` (HTTP 400).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function autoresDaProposicao(int $id): array
+    {
+        $dados = $this->cliente()->get("/proposicoes/{$id}/autores")->throw()->json('dados');
+
+        if (! is_array($dados) || ! array_is_list($dados)) {
+            throw new UnexpectedValueException("Resposta inesperada da API da Câmara para os autores da proposição {$id}.");
+        }
+
+        return $dados;
+    }
+
+    /**
      * Percorre a paginação seguindo o link "next" devolvido pela API.
      *
      * @param  array<string, mixed>  $parametros
@@ -76,7 +95,13 @@ class CamaraApi
         $resposta = $this->cliente()->get($caminho, [...$parametros, 'itens' => 1000])->throw();
 
         while (true) {
-            array_push($itens, ...$resposta->json('dados', []));
+            $dados = $resposta->json('dados');
+
+            if (! is_array($dados) || ! array_is_list($dados)) {
+                throw new UnexpectedValueException("Resposta inesperada da API da Câmara em {$caminho}: \"dados\" não é uma lista.");
+            }
+
+            array_push($itens, ...$dados);
 
             $proxima = $this->proximaPagina($resposta);
 

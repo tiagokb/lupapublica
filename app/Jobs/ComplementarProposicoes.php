@@ -3,14 +3,18 @@
 namespace App\Jobs;
 
 use App\Models\Proposicao;
+use App\Models\ProposicaoAutor;
 use App\Services\Camara\CamaraApi;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
 /**
- * Busca na API os dados completos das proposições pendentes (ver o escopo
- * `pendentesDeComplemento`), em lotes limitados para não sobrecarregar a API.
+ * Busca na API os dados completos e os autores das proposições pendentes (ver o
+ * escopo `pendentesDeComplemento`), em lotes limitados para não sobrecarregar a API.
+ *
+ * Essas proposições são anteriores aos arquivos anuais importados, então os
+ * autores delas também não vêm de arquivo nenhum.
  */
 class ComplementarProposicoes implements ShouldBeUnique, ShouldQueue
 {
@@ -60,6 +64,33 @@ class ComplementarProposicoes implements ShouldBeUnique, ShouldQueue
                     'status_apreciacao' => $status['apreciacao'] ?? null,
                     'sincronizada_em' => now(),
                 ])->save();
+
+                $this->gravarAutores($proposicao, $api->autoresDaProposicao($proposicao->id));
             });
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $autores
+     */
+    private function gravarAutores(Proposicao $proposicao, array $autores): void
+    {
+        $registros = collect($autores)
+            ->map(fn (array $autor): array => [
+                'proposicao_id' => $proposicao->id,
+                'ordem_assinatura' => (int) ($autor['ordemAssinatura'] ?? 0),
+                'deputado_id' => preg_match('#/deputados/(\d+)$#', (string) ($autor['uri'] ?? ''), $id) ? (int) $id[1] : null,
+                'nome' => (string) ($autor['nome'] ?? ''),
+                'tipo' => ($autor['tipo'] ?? null) ?: null,
+                'proponente' => (bool) ($autor['proponente'] ?? false),
+            ])
+            ->keyBy('ordem_assinatura')
+            ->values()
+            ->all();
+
+        if ($registros !== []) {
+            ProposicaoAutor::upsert($registros, uniqueBy: ['proposicao_id', 'ordem_assinatura'], update: [
+                'deputado_id', 'nome', 'tipo', 'proponente',
+            ]);
+        }
     }
 }

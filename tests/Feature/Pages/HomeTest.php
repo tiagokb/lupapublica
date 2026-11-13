@@ -60,3 +60,10 @@ it('shows the most recently moved bills and leaves routine requests out', functi
         ->assertSeeInOrder(['PEC 2/2026', 'PL 1/2026'])
         ->assertDontSee('REQ 3/2026');
 });
+
+it('links each bill in the feed to its page', function () {
+    $proposicao = Proposicao::factory()->create(['status_data_hora' => '2026-11-01 10:00:00']);
+
+    Livewire::test('pages::home')
+        ->assertSeeHtml(route('proposicoes.show', $proposicao));
+});
