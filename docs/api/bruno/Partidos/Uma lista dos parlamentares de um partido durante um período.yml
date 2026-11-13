@@ -1,0 +1,686 @@
+info:
+  name: Uma lista dos parlamentares de um partido durante um período
+  type: http
+  seq: 4
+  tags:
+    - Partidos
+
+http:
+  method: GET
+  url: "{{baseUrl}}/partidos/:id/membros"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: Id do Partido
+    - name: dataInicio
+      value: ""
+      type: query
+      description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: dataFim
+      value: ""
+      type: query
+      description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: idLegislatura
+      value: "[]"
+      type: query
+      description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+      disabled: true
+    - name: ordenarPor
+      value: ""
+      type: query
+      description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+      disabled: true
+    - name: ordem
+      value: ""
+      type: query
+      description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+      disabled: true
+    - name: itens
+      value: ""
+      type: query
+      description: Número máximo de itens na página que se deseja obter com esta requisição.
+      disabled: true
+    - name: pagina
+      value: ""
+      type: query
+      description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/partidos/:id/membros"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Id do Partido
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: idLegislatura
+          value: "[]"
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: ordenarPor
+          value: ""
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+          disabled: true
+        - name: ordem
+          value: ""
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "email": "",
+                "id": 0,
+                "idLegislatura": 0,
+                "nome": "",
+                "siglaPartido": "",
+                "siglaUf": "",
+                "uri": "",
+                "uriPartido": "",
+                "urlFoto": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/partidos/:id/membros"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Id do Partido
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: idLegislatura
+          value: "[]"
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: ordenarPor
+          value: ""
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+          disabled: true
+        - name: ordem
+          value: ""
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/partidos/:id/membros"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Id do Partido
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: idLegislatura
+          value: "[]"
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: ordenarPor
+          value: ""
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+          disabled: true
+        - name: ordem
+          value: ""
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/partidos/:id/membros"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Id do Partido
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: idLegislatura
+          value: "[]"
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: ordenarPor
+          value: ""
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+          disabled: true
+        - name: ordem
+          value: ""
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "email": "",
+                "id": 0,
+                "idLegislatura": 0,
+                "nome": "",
+                "siglaPartido": "",
+                "siglaUf": "",
+                "uri": "",
+                "uriPartido": "",
+                "urlFoto": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/partidos/:id/membros"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Id do Partido
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: idLegislatura
+          value: "[]"
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: ordenarPor
+          value: ""
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+          disabled: true
+        - name: ordem
+          value: ""
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/partidos/:id/membros"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Id do Partido
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: idLegislatura
+          value: "[]"
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: ordenarPor
+          value: ""
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+          disabled: true
+        - name: ordem
+          value: ""
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/partidos/:id/membros"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Id do Partido
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: idLegislatura
+          value: "[]"
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: ordenarPor
+          value: ""
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+          disabled: true
+        - name: ordem
+          value: ""
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "email": "",
+                "id": 0,
+                "idLegislatura": 0,
+                "nome": "",
+                "siglaPartido": "",
+                "siglaUf": "",
+                "uri": "",
+                "uriPartido": "",
+                "urlFoto": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/partidos/:id/membros"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Id do Partido
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: idLegislatura
+          value: "[]"
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: ordenarPor
+          value: ""
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+          disabled: true
+        - name: ordem
+          value: ""
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/partidos/:id/membros"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Id do Partido
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: idLegislatura
+          value: "[]"
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: ordenarPor
+          value: ""
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `nome`, `siglaUf`"
+          disabled: true
+        - name: ordem
+          value: ""
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Retorna uma lista de deputados que estão ou estiveram em exercício pelo partido `{id}`.
+
+  Opcionalmente, pode-se usar os parâmetros `dataInicio`, `dataFim` ou `idLegislatura` para se obter uma lista de deputados filiados ao partido num certo intervalo de tempo. Isso é equivalente ao serviço `/deputados` com filtro por partido, mas é melhor para obter informações sobre membros de partidos já extintos.

@@ -1,0 +1,327 @@
+info:
+  name: Outros cargos eletivos já exercidos pelo parlamentar em sua carreira.
+  type: http
+  seq: 8
+  tags:
+    - Deputados
+
+http:
+  method: GET
+  url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: O identificador numérico do parlamentar.
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "anoFim": "",
+                "anoInicio": "",
+                "cargo": "",
+                "municipio": "",
+                "siglaPartidoEleicao": "",
+                "siglaUf": "",
+                "uriPartidoEleicao": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "anoFim": "",
+                "anoInicio": "",
+                "cargo": "",
+                "municipio": "",
+                "siglaPartidoEleicao": "",
+                "siglaUf": "",
+                "uriPartidoEleicao": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "anoFim": "",
+                "anoInicio": "",
+                "cargo": "",
+                "municipio": "",
+                "siglaPartidoEleicao": "",
+                "siglaUf": "",
+                "uriPartidoEleicao": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/mandatosExternos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: Retorna uma lista em que cada item traz informações básicas sobre um cargo para o qual o parlamentar identificado por {id} tenha sido eleito, em sua carreira política fora da Câmara dos Deputados. Estes dados são fornecidos pelo Tribunal Superior Eleitoral. A lista vem ordenada cronologicamente, por padrão.

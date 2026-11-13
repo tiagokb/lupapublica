@@ -1,0 +1,546 @@
+info:
+  name: Informações detalhadas sobre um evento específico
+  type: http
+  seq: 2
+  tags:
+    - Eventos
+
+http:
+  method: GET
+  url: "{{baseUrl}}/eventos/:id"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: O identificador numérico do evento do qual se deseja informações
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/eventos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do evento do qual se deseja informações
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "dataHoraFim": "",
+              "dataHoraInicio": "",
+              "descricao": "",
+              "descricaoTipo": "",
+              "fases": "",
+              "id": 0,
+              "localCamara": {
+                "andar": "",
+                "nome": "",
+                "predio": "",
+                "sala": ""
+              },
+              "localExterno": "",
+              "orgaos": [
+                {
+                  "apelido": "",
+                  "codTipoOrgao": 0,
+                  "id": 0,
+                  "nome": "",
+                  "nomePublicacao": "",
+                  "nomeResumido": "",
+                  "sigla": "",
+                  "tipoOrgao": "",
+                  "uri": ""
+                }
+              ],
+              "requerimentos": [
+                {
+                  "titulo": "",
+                  "uri": ""
+                }
+              ],
+              "situacao": "",
+              "uri": "",
+              "uriConvidados": "",
+              "uriDeputados": "",
+              "urlDocumentoPauta": "",
+              "urlRegistro": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/eventos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do evento do qual se deseja informações
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <dataHoraFim></dataHoraFim>
+              <dataHoraInicio></dataHoraInicio>
+              <descricao></descricao>
+              <descricaoTipo></descricaoTipo>
+              <fases></fases>
+              <id>0</id>
+              <localCamara>
+                <andar></andar>
+                <nome></nome>
+                <predio></predio>
+                <sala></sala>
+              </localCamara>
+              <localExterno></localExterno>
+              <orgaos>[object Object]</orgaos>
+              <requerimentos>[object Object]</requerimentos>
+              <situacao></situacao>
+              <uri></uri>
+              <uriConvidados></uriConvidados>
+              <uriDeputados></uriDeputados>
+              <urlDocumentoPauta></urlDocumentoPauta>
+              <urlRegistro></urlRegistro>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/eventos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do evento do qual se deseja informações
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <dataHoraFim></dataHoraFim>
+              <dataHoraInicio></dataHoraInicio>
+              <descricao></descricao>
+              <descricaoTipo></descricaoTipo>
+              <fases></fases>
+              <id>0</id>
+              <localCamara>
+                <andar></andar>
+                <nome></nome>
+                <predio></predio>
+                <sala></sala>
+              </localCamara>
+              <localExterno></localExterno>
+              <orgaos>[object Object]</orgaos>
+              <requerimentos>[object Object]</requerimentos>
+              <situacao></situacao>
+              <uri></uri>
+              <uriConvidados></uriConvidados>
+              <uriDeputados></uriDeputados>
+              <urlDocumentoPauta></urlDocumentoPauta>
+              <urlRegistro></urlRegistro>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/eventos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do evento do qual se deseja informações
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "dataHoraFim": "",
+              "dataHoraInicio": "",
+              "descricao": "",
+              "descricaoTipo": "",
+              "fases": "",
+              "id": 0,
+              "localCamara": {
+                "andar": "",
+                "nome": "",
+                "predio": "",
+                "sala": ""
+              },
+              "localExterno": "",
+              "orgaos": [
+                {
+                  "apelido": "",
+                  "codTipoOrgao": 0,
+                  "id": 0,
+                  "nome": "",
+                  "nomePublicacao": "",
+                  "nomeResumido": "",
+                  "sigla": "",
+                  "tipoOrgao": "",
+                  "uri": ""
+                }
+              ],
+              "requerimentos": [
+                {
+                  "titulo": "",
+                  "uri": ""
+                }
+              ],
+              "situacao": "",
+              "uri": "",
+              "uriConvidados": "",
+              "uriDeputados": "",
+              "urlDocumentoPauta": "",
+              "urlRegistro": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/eventos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do evento do qual se deseja informações
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <dataHoraFim></dataHoraFim>
+              <dataHoraInicio></dataHoraInicio>
+              <descricao></descricao>
+              <descricaoTipo></descricaoTipo>
+              <fases></fases>
+              <id>0</id>
+              <localCamara>
+                <andar></andar>
+                <nome></nome>
+                <predio></predio>
+                <sala></sala>
+              </localCamara>
+              <localExterno></localExterno>
+              <orgaos>[object Object]</orgaos>
+              <requerimentos>[object Object]</requerimentos>
+              <situacao></situacao>
+              <uri></uri>
+              <uriConvidados></uriConvidados>
+              <uriDeputados></uriDeputados>
+              <urlDocumentoPauta></urlDocumentoPauta>
+              <urlRegistro></urlRegistro>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/eventos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do evento do qual se deseja informações
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <dataHoraFim></dataHoraFim>
+              <dataHoraInicio></dataHoraInicio>
+              <descricao></descricao>
+              <descricaoTipo></descricaoTipo>
+              <fases></fases>
+              <id>0</id>
+              <localCamara>
+                <andar></andar>
+                <nome></nome>
+                <predio></predio>
+                <sala></sala>
+              </localCamara>
+              <localExterno></localExterno>
+              <orgaos>[object Object]</orgaos>
+              <requerimentos>[object Object]</requerimentos>
+              <situacao></situacao>
+              <uri></uri>
+              <uriConvidados></uriConvidados>
+              <uriDeputados></uriDeputados>
+              <urlDocumentoPauta></urlDocumentoPauta>
+              <urlRegistro></urlRegistro>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/eventos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do evento do qual se deseja informações
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "dataHoraFim": "",
+              "dataHoraInicio": "",
+              "descricao": "",
+              "descricaoTipo": "",
+              "fases": "",
+              "id": 0,
+              "localCamara": {
+                "andar": "",
+                "nome": "",
+                "predio": "",
+                "sala": ""
+              },
+              "localExterno": "",
+              "orgaos": [
+                {
+                  "apelido": "",
+                  "codTipoOrgao": 0,
+                  "id": 0,
+                  "nome": "",
+                  "nomePublicacao": "",
+                  "nomeResumido": "",
+                  "sigla": "",
+                  "tipoOrgao": "",
+                  "uri": ""
+                }
+              ],
+              "requerimentos": [
+                {
+                  "titulo": "",
+                  "uri": ""
+                }
+              ],
+              "situacao": "",
+              "uri": "",
+              "uriConvidados": "",
+              "uriDeputados": "",
+              "urlDocumentoPauta": "",
+              "urlRegistro": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/eventos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do evento do qual se deseja informações
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <dataHoraFim></dataHoraFim>
+              <dataHoraInicio></dataHoraInicio>
+              <descricao></descricao>
+              <descricaoTipo></descricaoTipo>
+              <fases></fases>
+              <id>0</id>
+              <localCamara>
+                <andar></andar>
+                <nome></nome>
+                <predio></predio>
+                <sala></sala>
+              </localCamara>
+              <localExterno></localExterno>
+              <orgaos>[object Object]</orgaos>
+              <requerimentos>[object Object]</requerimentos>
+              <situacao></situacao>
+              <uri></uri>
+              <uriConvidados></uriConvidados>
+              <uriDeputados></uriDeputados>
+              <urlDocumentoPauta></urlDocumentoPauta>
+              <urlRegistro></urlRegistro>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/eventos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do evento do qual se deseja informações
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <dataHoraFim></dataHoraFim>
+              <dataHoraInicio></dataHoraInicio>
+              <descricao></descricao>
+              <descricaoTipo></descricaoTipo>
+              <fases></fases>
+              <id>0</id>
+              <localCamara>
+                <andar></andar>
+                <nome></nome>
+                <predio></predio>
+                <sala></sala>
+              </localCamara>
+              <localExterno></localExterno>
+              <orgaos>[object Object]</orgaos>
+              <requerimentos>[object Object]</requerimentos>
+              <situacao></situacao>
+              <uri></uri>
+              <uriConvidados></uriConvidados>
+              <uriDeputados></uriDeputados>
+              <urlDocumentoPauta></urlDocumentoPauta>
+              <urlRegistro></urlRegistro>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: Retorna um conjunto detalhado de informações sobre o evento da Câmara identificado por `id`.

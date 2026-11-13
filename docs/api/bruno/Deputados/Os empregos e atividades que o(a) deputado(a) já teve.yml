@@ -1,0 +1,327 @@
+info:
+  name: Os empregos e atividades que o(a) deputado(a) já teve
+  type: http
+  seq: 9
+  tags:
+    - Deputados
+
+http:
+  method: GET
+  url: "{{baseUrl}}/deputados/:id/ocupacoes"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: O identificador numérico da entidade.
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/ocupacoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico da entidade.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "anoFim": 0,
+                "anoInicio": 0,
+                "entidade": "",
+                "entidadePais": "",
+                "entidadeUF": "",
+                "titulo": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/ocupacoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico da entidade.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/ocupacoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico da entidade.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/ocupacoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico da entidade.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "anoFim": 0,
+                "anoInicio": 0,
+                "entidade": "",
+                "entidadePais": "",
+                "entidadeUF": "",
+                "titulo": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/ocupacoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico da entidade.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/ocupacoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico da entidade.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/ocupacoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico da entidade.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "anoFim": 0,
+                "anoInicio": 0,
+                "entidade": "",
+                "entidadePais": "",
+                "entidadeUF": "",
+                "titulo": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/ocupacoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico da entidade.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/ocupacoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico da entidade.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Enumera as atividades profissionais ou ocupacionais que o deputado identificado por `{id}` já teve em sua carreira e declarou à Câmara dos Deputados.
+
+  *ATENÇÃO:* Há problemas reconhecidos de estruturação nesses dados. Os casos encontrados podem ser reportados ao Centro de Documentação e Informação da Câmara, por meio do endereço https://camara.leg.br/faleconosco .

@@ -1,0 +1,433 @@
+info:
+  name: Lista de frentes parlamentares de uma ou mais legislaturas
+  type: http
+  seq: 1
+  tags:
+    - Frentes
+
+http:
+  method: GET
+  url: "{{baseUrl}}/frentes"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: idLegislatura
+      value: ""
+      type: query
+      description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+      disabled: true
+    - name: pagina
+      value: ""
+      type: query
+      description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+      disabled: true
+    - name: itens
+      value: ""
+      type: query
+      description: Número máximo de itens na página que se deseja obter com esta requisição.
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/frentes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "id": 0,
+                "idLegislatura": 0,
+                "titulo": "",
+                "uri": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/frentes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/frentes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/frentes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "id": 0,
+                "idLegislatura": 0,
+                "titulo": "",
+                "uri": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/frentes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/frentes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/frentes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "id": 0,
+                "idLegislatura": 0,
+                "titulo": "",
+                "uri": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/frentes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/frentes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Retorna uma lista de informações sobre uma frente parlamentar - um agrupamento oficial de parlamentares em torno de um determinado tema ou proposta.
+
+  As frentes existem até o fim da legislatura em que foram criadas, e podem ser recriadas a cada legislatura. Algumas delas são compostas por deputados e senadores.
+
+  Um ou mais número de legislatura(s) pode(m) ser passado(s) como parâmetro, mas se for omitido são retornadas todas as frentes parlamentares criadas desde 2003.

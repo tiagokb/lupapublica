@@ -1,0 +1,876 @@
+info:
+  name: Listagem e busca de deputados, segundo critérios
+  type: http
+  seq: 1
+  tags:
+    - Deputados
+
+http:
+  method: GET
+  url: "{{baseUrl}}/deputados"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: query
+      description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+      disabled: true
+    - name: nome
+      value: ""
+      type: query
+      description: Parte nome parlamentar.
+      disabled: true
+    - name: idLegislatura
+      value: ""
+      type: query
+      description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+      disabled: true
+    - name: siglaUf
+      value: ""
+      type: query
+      description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+      disabled: true
+    - name: siglaPartido
+      value: ""
+      type: query
+      description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+      disabled: true
+    - name: siglaSexo
+      value: ""
+      type: query
+      description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+      disabled: true
+    - name: pagina
+      value: ""
+      type: query
+      description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+      disabled: true
+    - name: itens
+      value: ""
+      type: query
+      description: Número máximo de itens na página que se deseja obter com esta requisição.
+      disabled: true
+    - name: dataInicio
+      value: ""
+      type: query
+      description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: dataFim
+      value: ""
+      type: query
+      description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: ordem
+      value: ASC
+      type: query
+      description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+    - name: ordenarPor
+      value: nome
+      type: query
+      description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+          disabled: true
+        - name: nome
+          value: ""
+          type: query
+          description: Parte nome parlamentar.
+          disabled: true
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+          disabled: true
+        - name: siglaUf
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+          disabled: true
+        - name: siglaPartido
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+          disabled: true
+        - name: siglaSexo
+          value: ""
+          type: query
+          description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: nome
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "email": "",
+                "id": 0,
+                "idLegislatura": 0,
+                "nome": "",
+                "siglaPartido": "",
+                "siglaUf": "",
+                "uri": "",
+                "uriPartido": "",
+                "urlFoto": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+          disabled: true
+        - name: nome
+          value: ""
+          type: query
+          description: Parte nome parlamentar.
+          disabled: true
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+          disabled: true
+        - name: siglaUf
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+          disabled: true
+        - name: siglaPartido
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+          disabled: true
+        - name: siglaSexo
+          value: ""
+          type: query
+          description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: nome
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+          disabled: true
+        - name: nome
+          value: ""
+          type: query
+          description: Parte nome parlamentar.
+          disabled: true
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+          disabled: true
+        - name: siglaUf
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+          disabled: true
+        - name: siglaPartido
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+          disabled: true
+        - name: siglaSexo
+          value: ""
+          type: query
+          description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: nome
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+          disabled: true
+        - name: nome
+          value: ""
+          type: query
+          description: Parte nome parlamentar.
+          disabled: true
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+          disabled: true
+        - name: siglaUf
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+          disabled: true
+        - name: siglaPartido
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+          disabled: true
+        - name: siglaSexo
+          value: ""
+          type: query
+          description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: nome
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "email": "",
+                "id": 0,
+                "idLegislatura": 0,
+                "nome": "",
+                "siglaPartido": "",
+                "siglaUf": "",
+                "uri": "",
+                "uriPartido": "",
+                "urlFoto": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+          disabled: true
+        - name: nome
+          value: ""
+          type: query
+          description: Parte nome parlamentar.
+          disabled: true
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+          disabled: true
+        - name: siglaUf
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+          disabled: true
+        - name: siglaPartido
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+          disabled: true
+        - name: siglaSexo
+          value: ""
+          type: query
+          description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: nome
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+          disabled: true
+        - name: nome
+          value: ""
+          type: query
+          description: Parte nome parlamentar.
+          disabled: true
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+          disabled: true
+        - name: siglaUf
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+          disabled: true
+        - name: siglaPartido
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+          disabled: true
+        - name: siglaSexo
+          value: ""
+          type: query
+          description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: nome
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+          disabled: true
+        - name: nome
+          value: ""
+          type: query
+          description: Parte nome parlamentar.
+          disabled: true
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+          disabled: true
+        - name: siglaUf
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+          disabled: true
+        - name: siglaPartido
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+          disabled: true
+        - name: siglaSexo
+          value: ""
+          type: query
+          description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: nome
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "email": "",
+                "id": 0,
+                "idLegislatura": 0,
+                "nome": "",
+                "siglaPartido": "",
+                "siglaUf": "",
+                "uri": "",
+                "uriPartido": "",
+                "urlFoto": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+          disabled: true
+        - name: nome
+          value: ""
+          type: query
+          description: Parte nome parlamentar.
+          disabled: true
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+          disabled: true
+        - name: siglaUf
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+          disabled: true
+        - name: siglaPartido
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+          disabled: true
+        - name: siglaSexo
+          value: ""
+          type: query
+          description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: nome
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de um deputado, separados por vírgulas.
+          disabled: true
+        - name: nome
+          value: ""
+          type: query
+          description: Parte nome parlamentar.
+          disabled: true
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais legislatura(s) de que os parlamentares tenham participado, separados por vírgulas.
+          disabled: true
+        - name: siglaUf
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidades federativas (estados e Distrito Federal). Uma lista de siglas válidas pode ser obtida em `/referencias/deputados/siglaUf`. Se ausente, serão retornados deputados de todos os estados.
+          disabled: true
+        - name: siglaPartido
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de partidos aos quais sejam filiados os deputados. Para obter as siglas válidas, consulte `/partidos`. __Atenção:__ partidos diferentes podem usar a mesma sigla em diferentes legislaturas!
+          disabled: true
+        - name: siglaSexo
+          value: ""
+          type: query
+          description: Letra que designe o gênero dos parlamentares que se deseja buscar, sendo M para masculino e F para feminino
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: nome
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `idLegislatura`, `nome`, `siglaUF` ou `siglaPartido`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Retorna uma lista de dados básicos sobre deputados que estiveram em exercício parlamentar em algum intervalo de tempo.
+
+  Se não for passado um parâmetro de tempo, como `idLegislatura` ou `dataInicio`, a lista enumerará somente os deputados _em exercício no momento da requisição_.

@@ -1,0 +1,618 @@
+info:
+  name: Os órgãos dos quais um deputado é integrante
+  type: http
+  seq: 10
+  tags:
+    - Deputados
+
+http:
+  method: GET
+  url: "{{baseUrl}}/deputados/:id/orgaos"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: O identificador numérico do parlamentar.
+    - name: dataInicio
+      value: ""
+      type: query
+      description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: dataFim
+      value: ""
+      type: query
+      description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: pagina
+      value: ""
+      type: query
+      description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+      disabled: true
+    - name: itens
+      value: ""
+      type: query
+      description: Número máximo de itens na página que se deseja obter com esta requisição.
+      disabled: true
+    - name: ordem
+      value: ASC
+      type: query
+      description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+    - name: ordenarPor
+      value: dataInicio
+      type: query
+      description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataInicio
+          type: query
+          description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "codTitulo": "",
+                "dataFim": "",
+                "dataInicio": "",
+                "idOrgao": 0,
+                "nomeOrgao": "",
+                "nomePublicacao": "",
+                "siglaOrgao": "",
+                "titulo": "",
+                "uriOrgao": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataInicio
+          type: query
+          description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataInicio
+          type: query
+          description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataInicio
+          type: query
+          description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "codTitulo": "",
+                "dataFim": "",
+                "dataInicio": "",
+                "idOrgao": 0,
+                "nomeOrgao": "",
+                "nomePublicacao": "",
+                "siglaOrgao": "",
+                "titulo": "",
+                "uriOrgao": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataInicio
+          type: query
+          description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataInicio
+          type: query
+          description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataInicio
+          type: query
+          description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "codTitulo": "",
+                "dataFim": "",
+                "dataInicio": "",
+                "idOrgao": 0,
+                "nomeOrgao": "",
+                "nomePublicacao": "",
+                "siglaOrgao": "",
+                "titulo": "",
+                "uriOrgao": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataInicio
+          type: query
+          description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: O identificador numérico do parlamentar.
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataInicio
+          type: query
+          description: "Nome do campo de dados pelo qual a lista deve ser ordenada: `idOrgao`, `siglaOrgao`, `nomeOrgao`, `titulo`, `dataInicio` ou `dataFim`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Retorna uma lista de órgãos, como as comissões e procuradorias, dos quais o deputado identificado por `{id}` participa ou participou durante um intervalo de tempo.
+
+  Cada item identifica um órgão, o cargo ocupado pelo parlamentar neste órgão (como presidente, vice-presidente, titular ou suplente) e as datas de início e fim da ocupação deste cargo.
+
+  Se não for passado algum parâmetro de tempo, são retornados os órgãos ocupados pelo parlamentar __no momento da requisição__. Neste caso a lista será vazia se o deputado não estiver em exercício.

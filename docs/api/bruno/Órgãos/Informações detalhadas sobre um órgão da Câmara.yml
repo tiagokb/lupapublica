@@ -1,0 +1,450 @@
+info:
+  name: Informações detalhadas sobre um órgão da Câmara
+  type: http
+  seq: 2
+  tags:
+    - Órgãos
+
+http:
+  method: GET
+  url: "{{baseUrl}}/orgaos/:id"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: Identificador numérico do órgão
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/orgaos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do órgão
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "apelido": "",
+              "casa": "",
+              "codTipoOrgao": 0,
+              "dataFim": "",
+              "dataFimOriginal": "",
+              "dataInicio": "",
+              "dataInstalacao": "",
+              "id": 0,
+              "nome": "",
+              "nomePublicacao": "",
+              "nomeResumido": "",
+              "sala": "",
+              "sigla": "",
+              "tipoOrgao": "",
+              "uri": "",
+              "urlWebsite": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/orgaos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do órgão
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <apelido></apelido>
+              <casa></casa>
+              <codTipoOrgao>0</codTipoOrgao>
+              <dataFim></dataFim>
+              <dataFimOriginal></dataFimOriginal>
+              <dataInicio></dataInicio>
+              <dataInstalacao></dataInstalacao>
+              <id>0</id>
+              <nome></nome>
+              <nomePublicacao></nomePublicacao>
+              <nomeResumido></nomeResumido>
+              <sala></sala>
+              <sigla></sigla>
+              <tipoOrgao></tipoOrgao>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/orgaos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do órgão
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <apelido></apelido>
+              <casa></casa>
+              <codTipoOrgao>0</codTipoOrgao>
+              <dataFim></dataFim>
+              <dataFimOriginal></dataFimOriginal>
+              <dataInicio></dataInicio>
+              <dataInstalacao></dataInstalacao>
+              <id>0</id>
+              <nome></nome>
+              <nomePublicacao></nomePublicacao>
+              <nomeResumido></nomeResumido>
+              <sala></sala>
+              <sigla></sigla>
+              <tipoOrgao></tipoOrgao>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/orgaos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do órgão
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "apelido": "",
+              "casa": "",
+              "codTipoOrgao": 0,
+              "dataFim": "",
+              "dataFimOriginal": "",
+              "dataInicio": "",
+              "dataInstalacao": "",
+              "id": 0,
+              "nome": "",
+              "nomePublicacao": "",
+              "nomeResumido": "",
+              "sala": "",
+              "sigla": "",
+              "tipoOrgao": "",
+              "uri": "",
+              "urlWebsite": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/orgaos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do órgão
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <apelido></apelido>
+              <casa></casa>
+              <codTipoOrgao>0</codTipoOrgao>
+              <dataFim></dataFim>
+              <dataFimOriginal></dataFimOriginal>
+              <dataInicio></dataInicio>
+              <dataInstalacao></dataInstalacao>
+              <id>0</id>
+              <nome></nome>
+              <nomePublicacao></nomePublicacao>
+              <nomeResumido></nomeResumido>
+              <sala></sala>
+              <sigla></sigla>
+              <tipoOrgao></tipoOrgao>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/orgaos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do órgão
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <apelido></apelido>
+              <casa></casa>
+              <codTipoOrgao>0</codTipoOrgao>
+              <dataFim></dataFim>
+              <dataFimOriginal></dataFimOriginal>
+              <dataInicio></dataInicio>
+              <dataInstalacao></dataInstalacao>
+              <id>0</id>
+              <nome></nome>
+              <nomePublicacao></nomePublicacao>
+              <nomeResumido></nomeResumido>
+              <sala></sala>
+              <sigla></sigla>
+              <tipoOrgao></tipoOrgao>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/orgaos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do órgão
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "apelido": "",
+              "casa": "",
+              "codTipoOrgao": 0,
+              "dataFim": "",
+              "dataFimOriginal": "",
+              "dataInicio": "",
+              "dataInstalacao": "",
+              "id": 0,
+              "nome": "",
+              "nomePublicacao": "",
+              "nomeResumido": "",
+              "sala": "",
+              "sigla": "",
+              "tipoOrgao": "",
+              "uri": "",
+              "urlWebsite": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/orgaos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do órgão
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <apelido></apelido>
+              <casa></casa>
+              <codTipoOrgao>0</codTipoOrgao>
+              <dataFim></dataFim>
+              <dataFimOriginal></dataFimOriginal>
+              <dataInicio></dataInicio>
+              <dataInstalacao></dataInstalacao>
+              <id>0</id>
+              <nome></nome>
+              <nomePublicacao></nomePublicacao>
+              <nomeResumido></nomeResumido>
+              <sala></sala>
+              <sigla></sigla>
+              <tipoOrgao></tipoOrgao>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/orgaos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do órgão
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <apelido></apelido>
+              <casa></casa>
+              <codTipoOrgao>0</codTipoOrgao>
+              <dataFim></dataFim>
+              <dataFimOriginal></dataFimOriginal>
+              <dataInicio></dataInicio>
+              <dataInstalacao></dataInstalacao>
+              <id>0</id>
+              <nome></nome>
+              <nomePublicacao></nomePublicacao>
+              <nomeResumido></nomeResumido>
+              <sala></sala>
+              <sigla></sigla>
+              <tipoOrgao></tipoOrgao>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: Retorna todas as informações disponíveis sobre o órgão da Câmara identificado por `id`.

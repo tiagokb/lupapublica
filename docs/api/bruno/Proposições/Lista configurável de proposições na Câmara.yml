@@ -1,0 +1,1362 @@
+info:
+  name: Lista configurável de proposições na Câmara
+  type: http
+  seq: 1
+  tags:
+    - Proposições
+
+http:
+  method: GET
+  url: "{{baseUrl}}/proposicoes"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: query
+      description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+      disabled: true
+    - name: siglaTipo
+      value: ""
+      type: query
+      description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+      disabled: true
+    - name: numero
+      value: ""
+      type: query
+      description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+      disabled: true
+    - name: ano
+      value: ""
+      type: query
+      description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+      disabled: true
+    - name: codTipo
+      value: ""
+      type: query
+      description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+      disabled: true
+    - name: idDeputadoAutor
+      value: ""
+      type: query
+      description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+      disabled: true
+    - name: autor
+      value: ""
+      type: query
+      description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+      disabled: true
+    - name: siglaPartidoAutor
+      value: ""
+      type: query
+      description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+      disabled: true
+    - name: idPartidoAutor
+      value: ""
+      type: query
+      description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+      disabled: true
+    - name: siglaUfAutor
+      value: ""
+      type: query
+      description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+      disabled: true
+    - name: keywords
+      value: ""
+      type: query
+      description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+      disabled: true
+    - name: tramitacaoSenado
+      value: ""
+      type: query
+      description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+      disabled: true
+    - name: dataInicio
+      value: ""
+      type: query
+      description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+      disabled: true
+    - name: dataFim
+      value: ""
+      type: query
+      description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+      disabled: true
+    - name: dataApresentacaoInicio
+      value: ""
+      type: query
+      description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+      disabled: true
+    - name: dataApresentacaoFim
+      value: ""
+      type: query
+      description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+      disabled: true
+    - name: codSituacao
+      value: ""
+      type: query
+      description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+      disabled: true
+    - name: codTema
+      value: ""
+      type: query
+      description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+      disabled: true
+    - name: pagina
+      value: ""
+      type: query
+      description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+      disabled: true
+    - name: itens
+      value: ""
+      type: query
+      description: Número máximo de itens na página que se deseja obter com esta requisição.
+      disabled: true
+    - name: ordem
+      value: ASC
+      type: query
+      description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+    - name: ordenarPor
+      value: id
+      type: query
+      description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/proposicoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+          disabled: true
+        - name: siglaTipo
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+          disabled: true
+        - name: numero
+          value: ""
+          type: query
+          description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+          disabled: true
+        - name: codTipo
+          value: ""
+          type: query
+          description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+          disabled: true
+        - name: idDeputadoAutor
+          value: ""
+          type: query
+          description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+          disabled: true
+        - name: autor
+          value: ""
+          type: query
+          description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+          disabled: true
+        - name: siglaPartidoAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+          disabled: true
+        - name: idPartidoAutor
+          value: ""
+          type: query
+          description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+          disabled: true
+        - name: siglaUfAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+          disabled: true
+        - name: keywords
+          value: ""
+          type: query
+          description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+          disabled: true
+        - name: tramitacaoSenado
+          value: ""
+          type: query
+          description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+          disabled: true
+        - name: dataApresentacaoInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+          disabled: true
+        - name: dataApresentacaoFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+          disabled: true
+        - name: codTema
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {}
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/proposicoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+          disabled: true
+        - name: siglaTipo
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+          disabled: true
+        - name: numero
+          value: ""
+          type: query
+          description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+          disabled: true
+        - name: codTipo
+          value: ""
+          type: query
+          description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+          disabled: true
+        - name: idDeputadoAutor
+          value: ""
+          type: query
+          description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+          disabled: true
+        - name: autor
+          value: ""
+          type: query
+          description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+          disabled: true
+        - name: siglaPartidoAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+          disabled: true
+        - name: idPartidoAutor
+          value: ""
+          type: query
+          description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+          disabled: true
+        - name: siglaUfAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+          disabled: true
+        - name: keywords
+          value: ""
+          type: query
+          description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+          disabled: true
+        - name: tramitacaoSenado
+          value: ""
+          type: query
+          description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+          disabled: true
+        - name: dataApresentacaoInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+          disabled: true
+        - name: dataApresentacaoFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+          disabled: true
+        - name: codTema
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/proposicoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+          disabled: true
+        - name: siglaTipo
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+          disabled: true
+        - name: numero
+          value: ""
+          type: query
+          description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+          disabled: true
+        - name: codTipo
+          value: ""
+          type: query
+          description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+          disabled: true
+        - name: idDeputadoAutor
+          value: ""
+          type: query
+          description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+          disabled: true
+        - name: autor
+          value: ""
+          type: query
+          description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+          disabled: true
+        - name: siglaPartidoAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+          disabled: true
+        - name: idPartidoAutor
+          value: ""
+          type: query
+          description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+          disabled: true
+        - name: siglaUfAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+          disabled: true
+        - name: keywords
+          value: ""
+          type: query
+          description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+          disabled: true
+        - name: tramitacaoSenado
+          value: ""
+          type: query
+          description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+          disabled: true
+        - name: dataApresentacaoInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+          disabled: true
+        - name: dataApresentacaoFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+          disabled: true
+        - name: codTema
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/proposicoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+          disabled: true
+        - name: siglaTipo
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+          disabled: true
+        - name: numero
+          value: ""
+          type: query
+          description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+          disabled: true
+        - name: codTipo
+          value: ""
+          type: query
+          description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+          disabled: true
+        - name: idDeputadoAutor
+          value: ""
+          type: query
+          description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+          disabled: true
+        - name: autor
+          value: ""
+          type: query
+          description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+          disabled: true
+        - name: siglaPartidoAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+          disabled: true
+        - name: idPartidoAutor
+          value: ""
+          type: query
+          description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+          disabled: true
+        - name: siglaUfAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+          disabled: true
+        - name: keywords
+          value: ""
+          type: query
+          description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+          disabled: true
+        - name: tramitacaoSenado
+          value: ""
+          type: query
+          description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+          disabled: true
+        - name: dataApresentacaoInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+          disabled: true
+        - name: dataApresentacaoFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+          disabled: true
+        - name: codTema
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {}
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/proposicoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+          disabled: true
+        - name: siglaTipo
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+          disabled: true
+        - name: numero
+          value: ""
+          type: query
+          description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+          disabled: true
+        - name: codTipo
+          value: ""
+          type: query
+          description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+          disabled: true
+        - name: idDeputadoAutor
+          value: ""
+          type: query
+          description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+          disabled: true
+        - name: autor
+          value: ""
+          type: query
+          description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+          disabled: true
+        - name: siglaPartidoAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+          disabled: true
+        - name: idPartidoAutor
+          value: ""
+          type: query
+          description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+          disabled: true
+        - name: siglaUfAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+          disabled: true
+        - name: keywords
+          value: ""
+          type: query
+          description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+          disabled: true
+        - name: tramitacaoSenado
+          value: ""
+          type: query
+          description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+          disabled: true
+        - name: dataApresentacaoInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+          disabled: true
+        - name: dataApresentacaoFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+          disabled: true
+        - name: codTema
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/proposicoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+          disabled: true
+        - name: siglaTipo
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+          disabled: true
+        - name: numero
+          value: ""
+          type: query
+          description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+          disabled: true
+        - name: codTipo
+          value: ""
+          type: query
+          description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+          disabled: true
+        - name: idDeputadoAutor
+          value: ""
+          type: query
+          description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+          disabled: true
+        - name: autor
+          value: ""
+          type: query
+          description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+          disabled: true
+        - name: siglaPartidoAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+          disabled: true
+        - name: idPartidoAutor
+          value: ""
+          type: query
+          description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+          disabled: true
+        - name: siglaUfAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+          disabled: true
+        - name: keywords
+          value: ""
+          type: query
+          description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+          disabled: true
+        - name: tramitacaoSenado
+          value: ""
+          type: query
+          description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+          disabled: true
+        - name: dataApresentacaoInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+          disabled: true
+        - name: dataApresentacaoFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+          disabled: true
+        - name: codTema
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/proposicoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+          disabled: true
+        - name: siglaTipo
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+          disabled: true
+        - name: numero
+          value: ""
+          type: query
+          description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+          disabled: true
+        - name: codTipo
+          value: ""
+          type: query
+          description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+          disabled: true
+        - name: idDeputadoAutor
+          value: ""
+          type: query
+          description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+          disabled: true
+        - name: autor
+          value: ""
+          type: query
+          description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+          disabled: true
+        - name: siglaPartidoAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+          disabled: true
+        - name: idPartidoAutor
+          value: ""
+          type: query
+          description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+          disabled: true
+        - name: siglaUfAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+          disabled: true
+        - name: keywords
+          value: ""
+          type: query
+          description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+          disabled: true
+        - name: tramitacaoSenado
+          value: ""
+          type: query
+          description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+          disabled: true
+        - name: dataApresentacaoInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+          disabled: true
+        - name: dataApresentacaoFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+          disabled: true
+        - name: codTema
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {}
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/proposicoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+          disabled: true
+        - name: siglaTipo
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+          disabled: true
+        - name: numero
+          value: ""
+          type: query
+          description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+          disabled: true
+        - name: codTipo
+          value: ""
+          type: query
+          description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+          disabled: true
+        - name: idDeputadoAutor
+          value: ""
+          type: query
+          description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+          disabled: true
+        - name: autor
+          value: ""
+          type: query
+          description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+          disabled: true
+        - name: siglaPartidoAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+          disabled: true
+        - name: idPartidoAutor
+          value: ""
+          type: query
+          description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+          disabled: true
+        - name: siglaUfAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+          disabled: true
+        - name: keywords
+          value: ""
+          type: query
+          description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+          disabled: true
+        - name: tramitacaoSenado
+          value: ""
+          type: query
+          description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+          disabled: true
+        - name: dataApresentacaoInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+          disabled: true
+        - name: dataApresentacaoFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+          disabled: true
+        - name: codTema
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/proposicoes"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Número(s) identificador(es) de uma ou mais proposições no **Dados Abertos**, separados por vírgulas.
+          disabled: true
+        - name: siglaTipo
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) tipo(s) das proposições que se deseja obter. A lista de tipos e siglas existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`
+          disabled: true
+        - name: numero
+          value: ""
+          type: query
+          description: Um ou mais número(s), separados por vírgula, oficialmente atribuídos às proposições segundo o art. 137 do Regimento Interno, como "PL **1234**/2016"
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de apresentação das proposições que serão listadas, separados por vírgulas, no formato `AAAA`
+          disabled: true
+        - name: codTipo
+          value: ""
+          type: query
+          description: Um ou mais código(s) numérico(s) de tipo específico de proposição, separados por vírgula. A lista de códigos existentes pode ser obtida em `/referencias/proposicoes/siglaTipo`.
+          disabled: true
+        - name: idDeputadoAutor
+          value: ""
+          type: query
+          description: Um ou mais números identificador(es), separados por vírgula, do(s) deputado(s) autor(es) das proposições que serão listadas. Cada número deve ser o identificador exclusivo de um parlamentar no **Dados Abertos**
+          disabled: true
+        - name: autor
+          value: ""
+          type: query
+          description: Nome ou parte do nome do(s) autor(es) das proposições que se deseja obter. Deve estar entre aspas
+          disabled: true
+        - name: siglaPartidoAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) separadas por vírgulas do(s) partido(s) a que pertençam os autores das proposições a serem listadas
+          disabled: true
+        - name: idPartidoAutor
+          value: ""
+          type: query
+          description: Identificador numérico no **Dados Abertos** do partido a que pertençam os autores das proposições que serão listadas. Esses identificadores podem ser obtidos em `/partidos` e são mais precisos do que as siglas, que podem ser usadas por partidos diferentes em épocas diferentes
+          disabled: true
+        - name: siglaUfAutor
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) de unidade(s) da federação (estados e Distrito Federal) pela(s) qual(quais) o(s) autor(es) das proposições selecionadas tenha(m) sido eleito(s)
+          disabled: true
+        - name: keywords
+          value: ""
+          type: query
+          description: Uma ou mais palavras chaves sobre o tema a que a proposição se relaciona
+          disabled: true
+        - name: tramitacaoSenado
+          value: ""
+          type: query
+          description: Indicador booleano, com valor `TRUE` ou `FALSE` para trazer apenas proposições que já tenha tramitado no Senado
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas, no formato `AAAA-MM-DD`. Se omitido, é assumido como a data de 30 dias anteriores à proposição
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenha havido tramitação das proposições a serem listadas. Se omitido, é considerado ser o dia em que é feita a requisição
+          disabled: true
+        - name: dataApresentacaoInicio
+          value: ""
+          type: query
+          description: Data do início do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas, no formato `AAAA-MM-DD`
+          disabled: true
+        - name: dataApresentacaoFim
+          value: ""
+          type: query
+          description: Data do fim do intervalo de tempo em que tenham sido apresentadas as proposições a serem listadas
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, do tipo de situação em que se encontram as proposições que serão listadas. As situações possíveis podem ser obtidas em `/referencias/proposicoes/codSituacao`. **Atenção:** este parâmetro pode apresentar resultados inesperados, por problemas com o registro dos dados.
+          disabled: true
+        - name: codTema
+          value: ""
+          type: query
+          description: Código(s) numérico(s), separados por vírgulas, das áreas temáticas das proposições que serão listadas. Os temas possíveis podem ser obtidos em `/referencias/proposicoes/codTema`
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `codTipo`, `siglaTipo`, `numero` ou `ano`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Lista de informações básicas sobre projetos de lei, resoluções, medidas provisórias, emendas, pareceres e todos os outros tipos de proposições na Câmara.
+
+  Por padrão, são retornadas todas as proposições que foram apresentadas ou tiveram alguma mudança de situação nos últimos 30 dias. Esse intervalo de tramitação pode ser configurado pelos parâmetros `dataInicio` e `dataFim`.
+
+  Se for(em) passado(s) um ou mais dos parâmetros...
+
+    - `id`
+
+    - `ano`
+
+    - `dataApresentacaoInicio`
+
+    - `dataApresentacaoFim`
+
+    - `idAutor`
+
+    - `autor`
+
+  ...o intervalo de tramitação só será levado em consideração se os parâmetros `dataInicio` e/ou `dataFim` estiverem explicitamente configurados. Se não estiverem, poderão ser listadas proposições que não tiveram tramitação recente (e a resposta pode demorar bastante).

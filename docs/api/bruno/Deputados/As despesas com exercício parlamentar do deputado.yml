@@ -1,0 +1,742 @@
+info:
+  name: As despesas com exercício parlamentar do deputado
+  type: http
+  seq: 3
+  tags:
+    - Deputados
+
+http:
+  method: GET
+  url: "{{baseUrl}}/deputados/:id/despesas"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: Identificador numérico do parlamentar.
+    - name: idLegislatura
+      value: ""
+      type: query
+      description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+      disabled: true
+    - name: ano
+      value: ""
+      type: query
+      description: Um ou mais ano(s) de ocorrência das despesas.
+      disabled: true
+    - name: mes
+      value: ""
+      type: query
+      description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+      disabled: true
+    - name: cnpjCpfFornecedor
+      value: ""
+      type: query
+      description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+      disabled: true
+    - name: pagina
+      value: ""
+      type: query
+      description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+      disabled: true
+    - name: itens
+      value: ""
+      type: query
+      description: Número máximo de itens na página que se deseja obter com esta requisição.
+      disabled: true
+    - name: ordem
+      value: ASC
+      type: query
+      description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+    - name: ordenarPor
+      value: ano
+      type: query
+      description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/despesas"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de ocorrência das despesas.
+          disabled: true
+        - name: mes
+          value: ""
+          type: query
+          description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+          disabled: true
+        - name: cnpjCpfFornecedor
+          value: ""
+          type: query
+          description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: ano
+          type: query
+          description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "ano": 0,
+                "cnpjCpfFornecedor": "",
+                "codDocumento": "",
+                "codLote": 0,
+                "codTipoDocumento": 0,
+                "dataDocumento": "",
+                "mes": 0,
+                "nomeFornecedor": "",
+                "numDocumento": "",
+                "numRessarcimento": "",
+                "parcela": 0,
+                "tipoDespesa": "",
+                "tipoDocumento": "",
+                "urlDocumento": "",
+                "valorDocumento": 0,
+                "valorGlosa": 0,
+                "valorLiquido": 0
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/despesas"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de ocorrência das despesas.
+          disabled: true
+        - name: mes
+          value: ""
+          type: query
+          description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+          disabled: true
+        - name: cnpjCpfFornecedor
+          value: ""
+          type: query
+          description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: ano
+          type: query
+          description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/despesas"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de ocorrência das despesas.
+          disabled: true
+        - name: mes
+          value: ""
+          type: query
+          description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+          disabled: true
+        - name: cnpjCpfFornecedor
+          value: ""
+          type: query
+          description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: ano
+          type: query
+          description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/despesas"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de ocorrência das despesas.
+          disabled: true
+        - name: mes
+          value: ""
+          type: query
+          description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+          disabled: true
+        - name: cnpjCpfFornecedor
+          value: ""
+          type: query
+          description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: ano
+          type: query
+          description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "ano": 0,
+                "cnpjCpfFornecedor": "",
+                "codDocumento": "",
+                "codLote": 0,
+                "codTipoDocumento": 0,
+                "dataDocumento": "",
+                "mes": 0,
+                "nomeFornecedor": "",
+                "numDocumento": "",
+                "numRessarcimento": "",
+                "parcela": 0,
+                "tipoDespesa": "",
+                "tipoDocumento": "",
+                "urlDocumento": "",
+                "valorDocumento": 0,
+                "valorGlosa": 0,
+                "valorLiquido": 0
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/despesas"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de ocorrência das despesas.
+          disabled: true
+        - name: mes
+          value: ""
+          type: query
+          description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+          disabled: true
+        - name: cnpjCpfFornecedor
+          value: ""
+          type: query
+          description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: ano
+          type: query
+          description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/despesas"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de ocorrência das despesas.
+          disabled: true
+        - name: mes
+          value: ""
+          type: query
+          description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+          disabled: true
+        - name: cnpjCpfFornecedor
+          value: ""
+          type: query
+          description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: ano
+          type: query
+          description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/despesas"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de ocorrência das despesas.
+          disabled: true
+        - name: mes
+          value: ""
+          type: query
+          description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+          disabled: true
+        - name: cnpjCpfFornecedor
+          value: ""
+          type: query
+          description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: ano
+          type: query
+          description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "ano": 0,
+                "cnpjCpfFornecedor": "",
+                "codDocumento": "",
+                "codLote": 0,
+                "codTipoDocumento": 0,
+                "dataDocumento": "",
+                "mes": 0,
+                "nomeFornecedor": "",
+                "numDocumento": "",
+                "numRessarcimento": "",
+                "parcela": 0,
+                "tipoDespesa": "",
+                "tipoDocumento": "",
+                "urlDocumento": "",
+                "valorDocumento": 0,
+                "valorGlosa": 0,
+                "valorLiquido": 0
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/despesas"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de ocorrência das despesas.
+          disabled: true
+        - name: mes
+          value: ""
+          type: query
+          description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+          disabled: true
+        - name: cnpjCpfFornecedor
+          value: ""
+          type: query
+          description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: ano
+          type: query
+          description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/despesas"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número(s) de uma ou mais legislatura(s), separados por vírgulas, em que tenham ocorrido as despesas.
+          disabled: true
+        - name: ano
+          value: ""
+          type: query
+          description: Um ou mais ano(s) de ocorrência das despesas.
+          disabled: true
+        - name: mes
+          value: ""
+          type: query
+          description: Um ou mais número(s) do(s) mês(es) de ocorrência das despesas.
+          disabled: true
+        - name: cnpjCpfFornecedor
+          value: ""
+          type: query
+          description: CNPJ de uma pessoa jurídica, ou CPF de uma pessoa física, fornecedora do produto ou serviço (apenas números)
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: ano
+          type: query
+          description: "Nome do campo pelo qual a lista deverá ser ordenada: qualquer um dos campos do retorno, e também `idLegislatura`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Dá acesso aos registros de pagamentos e reembolsos feitos pela Câmara em prol do deputado identificado por `{id}`, a título da Cota para Exercício da Atividade Parlamentar, a chamada "cota parlamentar".
+
+  A lista pode ser filtrada por mês, ano, legislatura, CNPJ ou CPF de um fornecedor.
+
+  Se não forem passados os parâmetros de tempo, o serviço retorna os dados dos __seis meses anteriores à requisição__.

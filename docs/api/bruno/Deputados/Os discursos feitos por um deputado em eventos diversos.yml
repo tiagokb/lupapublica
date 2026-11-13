@@ -1,0 +1,685 @@
+info:
+  name: Os discursos feitos por um deputado em eventos diversos
+  type: http
+  seq: 4
+  tags:
+    - Deputados
+
+http:
+  method: GET
+  url: "{{baseUrl}}/deputados/:id/discursos"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: Identificador numérico do parlamentar.
+    - name: idLegislatura
+      value: ""
+      type: query
+      description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+      disabled: true
+    - name: dataInicio
+      value: ""
+      type: query
+      description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: dataFim
+      value: ""
+      type: query
+      description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: ordenarPor
+      value: dataHoraInicio
+      type: query
+      description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+    - name: ordem
+      value: DESC
+      type: query
+      description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+    - name: itens
+      value: ""
+      type: query
+      description: Número máximo de itens na página que se deseja obter com esta requisição.
+      disabled: true
+    - name: pagina
+      value: ""
+      type: query
+      description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/discursos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+        - name: ordem
+          value: DESC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "dataHoraFim": "",
+                "dataHoraInicio": "",
+                "faseEvento": {
+                  "dataHoraFim": "",
+                  "dataHoraInicio": "",
+                  "titulo": ""
+                },
+                "keywords": "",
+                "sumario": "",
+                "tipoDiscurso": "",
+                "transcricao": "",
+                "uriEvento": "",
+                "urlAudio": "",
+                "urlTexto": "",
+                "urlVideo": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/discursos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+        - name: ordem
+          value: DESC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id/discursos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+        - name: ordem
+          value: DESC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/discursos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+        - name: ordem
+          value: DESC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "dataHoraFim": "",
+                "dataHoraInicio": "",
+                "faseEvento": {
+                  "dataHoraFim": "",
+                  "dataHoraInicio": "",
+                  "titulo": ""
+                },
+                "keywords": "",
+                "sumario": "",
+                "tipoDiscurso": "",
+                "transcricao": "",
+                "uriEvento": "",
+                "urlAudio": "",
+                "urlTexto": "",
+                "urlVideo": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/discursos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+        - name: ordem
+          value: DESC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id/discursos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+        - name: ordem
+          value: DESC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/discursos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+        - name: ordem
+          value: DESC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "dataHoraFim": "",
+                "dataHoraInicio": "",
+                "faseEvento": {
+                  "dataHoraFim": "",
+                  "dataHoraInicio": "",
+                  "titulo": ""
+                },
+                "keywords": "",
+                "sumario": "",
+                "tipoDiscurso": "",
+                "transcricao": "",
+                "uriEvento": "",
+                "urlAudio": "",
+                "urlTexto": "",
+                "urlVideo": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/discursos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+        - name: ordem
+          value: DESC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id/discursos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+        - name: idLegislatura
+          value: ""
+          type: query
+          description: Número da(s) legislatura(s), separados por vírgulas, às quais os dados buscados devem corresponder.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: Qual dos elementos da representação deverá ser usado para aplicar ordenação à lista.
+        - name: ordem
+          value: DESC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |+
+  Retorna uma lista de informações sobre os pronunciamentos feitos pelo deputado identificado por {id} que tenham sido registrados, em quaisquer eventos, nos sistemas da Câmara.
+
+  Caso os parâmetros de tempo (`dataInicio`, `dataFim` e `idLegislatura`) não sejam configurados na requisição, são buscados os discursos ocorridos nos sete dias anteriores ao da requisição.
+

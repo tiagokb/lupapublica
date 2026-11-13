@@ -1,0 +1,354 @@
+info:
+  name: Valores válidos para parâmetros do endpoint sobre órgãos (GET)
+  type: http
+  seq: 8
+  tags:
+    - Referências
+
+http:
+  method: GET
+  url: "{{baseUrl}}/referencias/proposicoes"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/referencias/proposicoes"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "codSituacao": [
+              {
+                "cod": "",
+                "descricao": "",
+                "nome": "",
+                "sigla": ""
+              }
+            ],
+            "codTema": [
+              {
+                "cod": "",
+                "descricao": "",
+                "nome": "",
+                "sigla": ""
+              }
+            ],
+            "codTipoAutor": [
+              {
+                "cod": "",
+                "descricao": "",
+                "nome": "",
+                "sigla": ""
+              }
+            ],
+            "siglaTipo": [
+              {
+                "cod": "",
+                "descricao": "",
+                "nome": "",
+                "sigla": ""
+              }
+            ],
+            "tiposTramitacao": [
+              {
+                "cod": "",
+                "descricao": "",
+                "nome": "",
+                "sigla": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/referencias/proposicoes"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <codSituacao>[object Object]</codSituacao>
+            <codTema>[object Object]</codTema>
+            <codTipoAutor>[object Object]</codTipoAutor>
+            <siglaTipo>[object Object]</siglaTipo>
+            <tiposTramitacao>[object Object]</tiposTramitacao>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/referencias/proposicoes"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <codSituacao>[object Object]</codSituacao>
+            <codTema>[object Object]</codTema>
+            <codTipoAutor>[object Object]</codTipoAutor>
+            <siglaTipo>[object Object]</siglaTipo>
+            <tiposTramitacao>[object Object]</tiposTramitacao>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/referencias/proposicoes"
+      method: GET
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "codSituacao": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ],
+              "codTema": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ],
+              "codTipoAutor": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ],
+              "siglaTipo": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ],
+              "tiposTramitacao": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ]
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/referencias/proposicoes"
+      method: GET
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <codSituacao>[object Object]</codSituacao>
+              <codTema>[object Object]</codTema>
+              <codTipoAutor>[object Object]</codTipoAutor>
+              <siglaTipo>[object Object]</siglaTipo>
+              <tiposTramitacao>[object Object]</tiposTramitacao>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/referencias/proposicoes"
+      method: GET
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <codSituacao>[object Object]</codSituacao>
+              <codTema>[object Object]</codTema>
+              <codTipoAutor>[object Object]</codTipoAutor>
+              <siglaTipo>[object Object]</siglaTipo>
+              <tiposTramitacao>[object Object]</tiposTramitacao>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/referencias/proposicoes"
+      method: GET
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "codSituacao": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ],
+              "codTema": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ],
+              "codTipoAutor": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ],
+              "siglaTipo": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ],
+              "tiposTramitacao": [
+                {
+                  "cod": "",
+                  "descricao": "",
+                  "nome": "",
+                  "sigla": ""
+                }
+              ]
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/referencias/proposicoes"
+      method: GET
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <codSituacao>[object Object]</codSituacao>
+              <codTema>[object Object]</codTema>
+              <codTipoAutor>[object Object]</codTipoAutor>
+              <siglaTipo>[object Object]</siglaTipo>
+              <tiposTramitacao>[object Object]</tiposTramitacao>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/referencias/proposicoes"
+      method: GET
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <codSituacao>[object Object]</codSituacao>
+              <codTema>[object Object]</codTema>
+              <codTipoAutor>[object Object]</codTipoAutor>
+              <siglaTipo>[object Object]</siglaTipo>
+              <tiposTramitacao>[object Object]</tiposTramitacao>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Retorna, como valor do elemento "dados", um objeto em que cada elemento tem o nome de um parâmetro aplicável ao endpoint /proposicoes. Cada elemento desses tem como valor uma lista de itens (nós em XML) em que cada item representa um valor válido que pode ser atribuído ao parâmetro.
+  Em outras palavras: uma requisição a esta URL tem como resposta uma versão agregada das respostas de todas as URLs abaixo dela. Assim, em uma só chamada é possível obter uma lista de todos os parâmetros que exigem valores predeterminados, e quais são os tais valores para cada um desses parâmetros.
+  Este recurso não é disponível em formato CSV.

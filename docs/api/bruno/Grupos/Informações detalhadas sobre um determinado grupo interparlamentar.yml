@@ -1,0 +1,612 @@
+info:
+  name: Informações detalhadas sobre um determinado grupo interparlamentar
+  type: http
+  seq: 2
+  tags:
+    - Grupos
+
+http:
+  method: GET
+  url: "{{baseUrl}}/grupos/:id"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: Número identificador do Grupo.
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/grupos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Número identificador do Grupo.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "anoCriacao": "",
+              "ativo": "",
+              "grupoMisto": "",
+              "id": 0,
+              "nome": "",
+              "observacoes": "",
+              "projetoTitulo": "",
+              "projetoUri": "",
+              "resolucaoTitulo": "",
+              "resolucaoUri": "",
+              "subvencionado": "",
+              "ultimoStatus": {
+                "dataStatus": "",
+                "idLegislatura": "",
+                "oficioTitulo": "",
+                "oficioUri": "",
+                "presidenteNome": "",
+                "presidenteUri": ""
+              },
+              "ultimoStatusID": {
+                "dataStatus": "",
+                "documento": "",
+                "idLegislatura": "",
+                "oficioAutorNome": "",
+                "oficioAutorTipo": "",
+                "oficioAutorUri": "",
+                "oficioDataApresentacao": "",
+                "oficioDataPublicacao": "",
+                "oficioTitulo": "",
+                "oficioUri": "",
+                "presidenteNome": "",
+                "presidenteUri": ""
+              },
+              "uri": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/grupos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Número identificador do Grupo.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <anoCriacao></anoCriacao>
+              <ativo></ativo>
+              <grupoMisto></grupoMisto>
+              <id>0</id>
+              <nome></nome>
+              <observacoes></observacoes>
+              <projetoTitulo></projetoTitulo>
+              <projetoUri></projetoUri>
+              <resolucaoTitulo></resolucaoTitulo>
+              <resolucaoUri></resolucaoUri>
+              <subvencionado></subvencionado>
+              <ultimoStatus>
+                <dataStatus></dataStatus>
+                <idLegislatura></idLegislatura>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatus>
+              <ultimoStatusID>
+                <dataStatus></dataStatus>
+                <documento></documento>
+                <idLegislatura></idLegislatura>
+                <oficioAutorNome></oficioAutorNome>
+                <oficioAutorTipo></oficioAutorTipo>
+                <oficioAutorUri></oficioAutorUri>
+                <oficioDataApresentacao></oficioDataApresentacao>
+                <oficioDataPublicacao></oficioDataPublicacao>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatusID>
+              <uri></uri>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/grupos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Número identificador do Grupo.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <anoCriacao></anoCriacao>
+              <ativo></ativo>
+              <grupoMisto></grupoMisto>
+              <id>0</id>
+              <nome></nome>
+              <observacoes></observacoes>
+              <projetoTitulo></projetoTitulo>
+              <projetoUri></projetoUri>
+              <resolucaoTitulo></resolucaoTitulo>
+              <resolucaoUri></resolucaoUri>
+              <subvencionado></subvencionado>
+              <ultimoStatus>
+                <dataStatus></dataStatus>
+                <idLegislatura></idLegislatura>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatus>
+              <ultimoStatusID>
+                <dataStatus></dataStatus>
+                <documento></documento>
+                <idLegislatura></idLegislatura>
+                <oficioAutorNome></oficioAutorNome>
+                <oficioAutorTipo></oficioAutorTipo>
+                <oficioAutorUri></oficioAutorUri>
+                <oficioDataApresentacao></oficioDataApresentacao>
+                <oficioDataPublicacao></oficioDataPublicacao>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatusID>
+              <uri></uri>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/grupos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Número identificador do Grupo.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "anoCriacao": "",
+              "ativo": "",
+              "grupoMisto": "",
+              "id": 0,
+              "nome": "",
+              "observacoes": "",
+              "projetoTitulo": "",
+              "projetoUri": "",
+              "resolucaoTitulo": "",
+              "resolucaoUri": "",
+              "subvencionado": "",
+              "ultimoStatus": {
+                "dataStatus": "",
+                "idLegislatura": "",
+                "oficioTitulo": "",
+                "oficioUri": "",
+                "presidenteNome": "",
+                "presidenteUri": ""
+              },
+              "ultimoStatusID": {
+                "dataStatus": "",
+                "documento": "",
+                "idLegislatura": "",
+                "oficioAutorNome": "",
+                "oficioAutorTipo": "",
+                "oficioAutorUri": "",
+                "oficioDataApresentacao": "",
+                "oficioDataPublicacao": "",
+                "oficioTitulo": "",
+                "oficioUri": "",
+                "presidenteNome": "",
+                "presidenteUri": ""
+              },
+              "uri": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/grupos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Número identificador do Grupo.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <anoCriacao></anoCriacao>
+              <ativo></ativo>
+              <grupoMisto></grupoMisto>
+              <id>0</id>
+              <nome></nome>
+              <observacoes></observacoes>
+              <projetoTitulo></projetoTitulo>
+              <projetoUri></projetoUri>
+              <resolucaoTitulo></resolucaoTitulo>
+              <resolucaoUri></resolucaoUri>
+              <subvencionado></subvencionado>
+              <ultimoStatus>
+                <dataStatus></dataStatus>
+                <idLegislatura></idLegislatura>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatus>
+              <ultimoStatusID>
+                <dataStatus></dataStatus>
+                <documento></documento>
+                <idLegislatura></idLegislatura>
+                <oficioAutorNome></oficioAutorNome>
+                <oficioAutorTipo></oficioAutorTipo>
+                <oficioAutorUri></oficioAutorUri>
+                <oficioDataApresentacao></oficioDataApresentacao>
+                <oficioDataPublicacao></oficioDataPublicacao>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatusID>
+              <uri></uri>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/grupos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Número identificador do Grupo.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <anoCriacao></anoCriacao>
+              <ativo></ativo>
+              <grupoMisto></grupoMisto>
+              <id>0</id>
+              <nome></nome>
+              <observacoes></observacoes>
+              <projetoTitulo></projetoTitulo>
+              <projetoUri></projetoUri>
+              <resolucaoTitulo></resolucaoTitulo>
+              <resolucaoUri></resolucaoUri>
+              <subvencionado></subvencionado>
+              <ultimoStatus>
+                <dataStatus></dataStatus>
+                <idLegislatura></idLegislatura>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatus>
+              <ultimoStatusID>
+                <dataStatus></dataStatus>
+                <documento></documento>
+                <idLegislatura></idLegislatura>
+                <oficioAutorNome></oficioAutorNome>
+                <oficioAutorTipo></oficioAutorTipo>
+                <oficioAutorUri></oficioAutorUri>
+                <oficioDataApresentacao></oficioDataApresentacao>
+                <oficioDataPublicacao></oficioDataPublicacao>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatusID>
+              <uri></uri>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/grupos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Número identificador do Grupo.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "anoCriacao": "",
+              "ativo": "",
+              "grupoMisto": "",
+              "id": 0,
+              "nome": "",
+              "observacoes": "",
+              "projetoTitulo": "",
+              "projetoUri": "",
+              "resolucaoTitulo": "",
+              "resolucaoUri": "",
+              "subvencionado": "",
+              "ultimoStatus": {
+                "dataStatus": "",
+                "idLegislatura": "",
+                "oficioTitulo": "",
+                "oficioUri": "",
+                "presidenteNome": "",
+                "presidenteUri": ""
+              },
+              "ultimoStatusID": {
+                "dataStatus": "",
+                "documento": "",
+                "idLegislatura": "",
+                "oficioAutorNome": "",
+                "oficioAutorTipo": "",
+                "oficioAutorUri": "",
+                "oficioDataApresentacao": "",
+                "oficioDataPublicacao": "",
+                "oficioTitulo": "",
+                "oficioUri": "",
+                "presidenteNome": "",
+                "presidenteUri": ""
+              },
+              "uri": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/grupos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Número identificador do Grupo.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <anoCriacao></anoCriacao>
+              <ativo></ativo>
+              <grupoMisto></grupoMisto>
+              <id>0</id>
+              <nome></nome>
+              <observacoes></observacoes>
+              <projetoTitulo></projetoTitulo>
+              <projetoUri></projetoUri>
+              <resolucaoTitulo></resolucaoTitulo>
+              <resolucaoUri></resolucaoUri>
+              <subvencionado></subvencionado>
+              <ultimoStatus>
+                <dataStatus></dataStatus>
+                <idLegislatura></idLegislatura>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatus>
+              <ultimoStatusID>
+                <dataStatus></dataStatus>
+                <documento></documento>
+                <idLegislatura></idLegislatura>
+                <oficioAutorNome></oficioAutorNome>
+                <oficioAutorTipo></oficioAutorTipo>
+                <oficioAutorUri></oficioAutorUri>
+                <oficioDataApresentacao></oficioDataApresentacao>
+                <oficioDataPublicacao></oficioDataPublicacao>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatusID>
+              <uri></uri>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/grupos/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Número identificador do Grupo.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <anoCriacao></anoCriacao>
+              <ativo></ativo>
+              <grupoMisto></grupoMisto>
+              <id>0</id>
+              <nome></nome>
+              <observacoes></observacoes>
+              <projetoTitulo></projetoTitulo>
+              <projetoUri></projetoUri>
+              <resolucaoTitulo></resolucaoTitulo>
+              <resolucaoUri></resolucaoUri>
+              <subvencionado></subvencionado>
+              <ultimoStatus>
+                <dataStatus></dataStatus>
+                <idLegislatura></idLegislatura>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatus>
+              <ultimoStatusID>
+                <dataStatus></dataStatus>
+                <documento></documento>
+                <idLegislatura></idLegislatura>
+                <oficioAutorNome></oficioAutorNome>
+                <oficioAutorTipo></oficioAutorTipo>
+                <oficioAutorUri></oficioAutorUri>
+                <oficioDataApresentacao></oficioDataApresentacao>
+                <oficioDataPublicacao></oficioDataPublicacao>
+                <oficioTitulo></oficioTitulo>
+                <oficioUri></oficioUri>
+                <presidenteNome></presidenteNome>
+                <presidenteUri></presidenteUri>
+              </ultimoStatusID>
+              <uri></uri>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: Todo o conjunto de informações disponíveis sobre o grupo parlamentar identificado por `{id}`. Além dos retornados por `/grupos`, há dados sobre o projeto de resolução que levou à criação do grupo, identificadores do mais recente documento e/ou ofício de instalação do grupo, datas de sua apresentação e de sua publicação, e identificação do autor do ofício.

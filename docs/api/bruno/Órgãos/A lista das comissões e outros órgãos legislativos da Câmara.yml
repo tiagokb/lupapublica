@@ -1,0 +1,716 @@
+info:
+  name: A lista das comissões e outros órgãos legislativos da Câmara
+  type: http
+  seq: 1
+  tags:
+    - Órgãos
+
+http:
+  method: GET
+  url: "{{baseUrl}}/orgaos"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: query
+      description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+      disabled: true
+    - name: sigla
+      value: ""
+      type: query
+      description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+      disabled: true
+    - name: codTipoOrgao
+      value: ""
+      type: query
+      description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+      disabled: true
+    - name: dataInicio
+      value: ""
+      type: query
+      description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+      disabled: true
+    - name: dataFim
+      value: ""
+      type: query
+      description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+      disabled: true
+    - name: pagina
+      value: ""
+      type: query
+      description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+      disabled: true
+    - name: itens
+      value: "100"
+      type: query
+      description: Número máximo de itens na página que se deseja obter com esta requisição.
+    - name: ordem
+      value: ASC
+      type: query
+      description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+    - name: ordenarPor
+      value: id
+      type: query
+      description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+          disabled: true
+        - name: sigla
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: "100"
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "apelido": "",
+                "codTipoOrgao": 0,
+                "id": 0,
+                "nome": "",
+                "nomePublicacao": "",
+                "nomeResumido": "",
+                "sigla": "",
+                "tipoOrgao": "",
+                "uri": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+          disabled: true
+        - name: sigla
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: "100"
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+          disabled: true
+        - name: sigla
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: "100"
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+          disabled: true
+        - name: sigla
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: "100"
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "apelido": "",
+                "codTipoOrgao": 0,
+                "id": 0,
+                "nome": "",
+                "nomePublicacao": "",
+                "nomeResumido": "",
+                "sigla": "",
+                "tipoOrgao": "",
+                "uri": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+          disabled: true
+        - name: sigla
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: "100"
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+          disabled: true
+        - name: sigla
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: "100"
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+          disabled: true
+        - name: sigla
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: "100"
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "apelido": "",
+                "codTipoOrgao": 0,
+                "id": 0,
+                "nome": "",
+                "nomePublicacao": "",
+                "nomeResumido": "",
+                "sigla": "",
+                "tipoOrgao": "",
+                "uri": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+          disabled: true
+        - name: sigla
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: "100"
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/orgaos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s), separados por vírgulas.
+          disabled: true
+        - name: sigla
+          value: ""
+          type: query
+          description: Uma ou mais sigla(s) oficialmente usadas para designar um ou mais órgão(s) da Câmara, separadas por vírgulas.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de órgãos que se deseja buscar dados. Pode(m) ser obtido(s) em `/referencias/orgaos/codTipoOrgao`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término, no formato `AAAA-MM-DD`, de um intervalo de tempo no qual os órgãos buscados devem ter estado em atividade.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: "100"
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: id
+          type: query
+          description: "Nome do campo pelo qual a lista será ordenada: `id`, `sigla`, `nome`, `apelido`, `codTipoOrgao`, `tipoOrgao`, `dataInicio` ou `dataFim`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Retorna uma lista de informações básicas sobre os órgãos legislativos e seus identificadores, tipos e descrições.
+
+  Pela query string é possível filtrar a lista por identificadores, tipos de órgãos, sigla, situação do órgão ou período de tempo em que os órgãos estiveram ativos, se aplicável.

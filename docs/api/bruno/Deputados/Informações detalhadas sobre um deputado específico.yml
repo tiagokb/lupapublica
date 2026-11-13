@@ -1,0 +1,630 @@
+info:
+  name: Informações detalhadas sobre um deputado específico
+  type: http
+  seq: 2
+  tags:
+    - Deputados
+
+http:
+  method: GET
+  url: "{{baseUrl}}/deputados/:id"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: Identificador numérico do parlamentar.
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "cpf": "",
+              "dataFalecimento": "",
+              "dataNascimento": "",
+              "escolaridade": "",
+              "id": 0,
+              "municipioNascimento": "",
+              "nomeCivil": "",
+              "redeSocial": [],
+              "sexo": "",
+              "ufNascimento": "",
+              "ultimoStatus": {
+                "condicaoEleitoral": "",
+                "data": "",
+                "descricaoStatus": "",
+                "email": "",
+                "gabinete": {
+                  "andar": "",
+                  "email": "",
+                  "nome": "",
+                  "predio": "",
+                  "sala": "",
+                  "telefone": ""
+                },
+                "id": 0,
+                "idLegislatura": 0,
+                "nome": "",
+                "nomeEleitoral": "",
+                "siglaPartido": "",
+                "siglaUf": "",
+                "situacao": "",
+                "uri": "",
+                "uriPartido": "",
+                "urlFoto": ""
+              },
+              "uri": "",
+              "urlWebsite": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <cpf></cpf>
+              <dataFalecimento></dataFalecimento>
+              <dataNascimento></dataNascimento>
+              <escolaridade></escolaridade>
+              <id>0</id>
+              <municipioNascimento></municipioNascimento>
+              <nomeCivil></nomeCivil>
+              <redeSocial></redeSocial>
+              <sexo></sexo>
+              <ufNascimento></ufNascimento>
+              <ultimoStatus>
+                <condicaoEleitoral></condicaoEleitoral>
+                <data></data>
+                <descricaoStatus></descricaoStatus>
+                <email></email>
+                <gabinete>
+                  <andar></andar>
+                  <email></email>
+                  <nome></nome>
+                  <predio></predio>
+                  <sala></sala>
+                  <telefone></telefone>
+                </gabinete>
+                <id>0</id>
+                <idLegislatura>0</idLegislatura>
+                <nome></nome>
+                <nomeEleitoral></nomeEleitoral>
+                <siglaPartido></siglaPartido>
+                <siglaUf></siglaUf>
+                <situacao></situacao>
+                <uri></uri>
+                <uriPartido></uriPartido>
+                <urlFoto></urlFoto>
+              </ultimoStatus>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/deputados/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <cpf></cpf>
+              <dataFalecimento></dataFalecimento>
+              <dataNascimento></dataNascimento>
+              <escolaridade></escolaridade>
+              <id>0</id>
+              <municipioNascimento></municipioNascimento>
+              <nomeCivil></nomeCivil>
+              <redeSocial></redeSocial>
+              <sexo></sexo>
+              <ufNascimento></ufNascimento>
+              <ultimoStatus>
+                <condicaoEleitoral></condicaoEleitoral>
+                <data></data>
+                <descricaoStatus></descricaoStatus>
+                <email></email>
+                <gabinete>
+                  <andar></andar>
+                  <email></email>
+                  <nome></nome>
+                  <predio></predio>
+                  <sala></sala>
+                  <telefone></telefone>
+                </gabinete>
+                <id>0</id>
+                <idLegislatura>0</idLegislatura>
+                <nome></nome>
+                <nomeEleitoral></nomeEleitoral>
+                <siglaPartido></siglaPartido>
+                <siglaUf></siglaUf>
+                <situacao></situacao>
+                <uri></uri>
+                <uriPartido></uriPartido>
+                <urlFoto></urlFoto>
+              </ultimoStatus>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "cpf": "",
+              "dataFalecimento": "",
+              "dataNascimento": "",
+              "escolaridade": "",
+              "id": 0,
+              "municipioNascimento": "",
+              "nomeCivil": "",
+              "redeSocial": [],
+              "sexo": "",
+              "ufNascimento": "",
+              "ultimoStatus": {
+                "condicaoEleitoral": "",
+                "data": "",
+                "descricaoStatus": "",
+                "email": "",
+                "gabinete": {
+                  "andar": "",
+                  "email": "",
+                  "nome": "",
+                  "predio": "",
+                  "sala": "",
+                  "telefone": ""
+                },
+                "id": 0,
+                "idLegislatura": 0,
+                "nome": "",
+                "nomeEleitoral": "",
+                "siglaPartido": "",
+                "siglaUf": "",
+                "situacao": "",
+                "uri": "",
+                "uriPartido": "",
+                "urlFoto": ""
+              },
+              "uri": "",
+              "urlWebsite": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <cpf></cpf>
+              <dataFalecimento></dataFalecimento>
+              <dataNascimento></dataNascimento>
+              <escolaridade></escolaridade>
+              <id>0</id>
+              <municipioNascimento></municipioNascimento>
+              <nomeCivil></nomeCivil>
+              <redeSocial></redeSocial>
+              <sexo></sexo>
+              <ufNascimento></ufNascimento>
+              <ultimoStatus>
+                <condicaoEleitoral></condicaoEleitoral>
+                <data></data>
+                <descricaoStatus></descricaoStatus>
+                <email></email>
+                <gabinete>
+                  <andar></andar>
+                  <email></email>
+                  <nome></nome>
+                  <predio></predio>
+                  <sala></sala>
+                  <telefone></telefone>
+                </gabinete>
+                <id>0</id>
+                <idLegislatura>0</idLegislatura>
+                <nome></nome>
+                <nomeEleitoral></nomeEleitoral>
+                <siglaPartido></siglaPartido>
+                <siglaUf></siglaUf>
+                <situacao></situacao>
+                <uri></uri>
+                <uriPartido></uriPartido>
+                <urlFoto></urlFoto>
+              </ultimoStatus>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/deputados/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <cpf></cpf>
+              <dataFalecimento></dataFalecimento>
+              <dataNascimento></dataNascimento>
+              <escolaridade></escolaridade>
+              <id>0</id>
+              <municipioNascimento></municipioNascimento>
+              <nomeCivil></nomeCivil>
+              <redeSocial></redeSocial>
+              <sexo></sexo>
+              <ufNascimento></ufNascimento>
+              <ultimoStatus>
+                <condicaoEleitoral></condicaoEleitoral>
+                <data></data>
+                <descricaoStatus></descricaoStatus>
+                <email></email>
+                <gabinete>
+                  <andar></andar>
+                  <email></email>
+                  <nome></nome>
+                  <predio></predio>
+                  <sala></sala>
+                  <telefone></telefone>
+                </gabinete>
+                <id>0</id>
+                <idLegislatura>0</idLegislatura>
+                <nome></nome>
+                <nomeEleitoral></nomeEleitoral>
+                <siglaPartido></siglaPartido>
+                <siglaUf></siglaUf>
+                <situacao></situacao>
+                <uri></uri>
+                <uriPartido></uriPartido>
+                <urlFoto></urlFoto>
+              </ultimoStatus>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": {
+              "cpf": "",
+              "dataFalecimento": "",
+              "dataNascimento": "",
+              "escolaridade": "",
+              "id": 0,
+              "municipioNascimento": "",
+              "nomeCivil": "",
+              "redeSocial": [],
+              "sexo": "",
+              "ufNascimento": "",
+              "ultimoStatus": {
+                "condicaoEleitoral": "",
+                "data": "",
+                "descricaoStatus": "",
+                "email": "",
+                "gabinete": {
+                  "andar": "",
+                  "email": "",
+                  "nome": "",
+                  "predio": "",
+                  "sala": "",
+                  "telefone": ""
+                },
+                "id": 0,
+                "idLegislatura": 0,
+                "nome": "",
+                "nomeEleitoral": "",
+                "siglaPartido": "",
+                "siglaUf": "",
+                "situacao": "",
+                "uri": "",
+                "uriPartido": "",
+                "urlFoto": ""
+              },
+              "uri": "",
+              "urlWebsite": ""
+            },
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <cpf></cpf>
+              <dataFalecimento></dataFalecimento>
+              <dataNascimento></dataNascimento>
+              <escolaridade></escolaridade>
+              <id>0</id>
+              <municipioNascimento></municipioNascimento>
+              <nomeCivil></nomeCivil>
+              <redeSocial></redeSocial>
+              <sexo></sexo>
+              <ufNascimento></ufNascimento>
+              <ultimoStatus>
+                <condicaoEleitoral></condicaoEleitoral>
+                <data></data>
+                <descricaoStatus></descricaoStatus>
+                <email></email>
+                <gabinete>
+                  <andar></andar>
+                  <email></email>
+                  <nome></nome>
+                  <predio></predio>
+                  <sala></sala>
+                  <telefone></telefone>
+                </gabinete>
+                <id>0</id>
+                <idLegislatura>0</idLegislatura>
+                <nome></nome>
+                <nomeEleitoral></nomeEleitoral>
+                <siglaPartido></siglaPartido>
+                <siglaUf></siglaUf>
+                <situacao></situacao>
+                <uri></uri>
+                <uriPartido></uriPartido>
+                <urlFoto></urlFoto>
+              </ultimoStatus>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/deputados/:id"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: Identificador numérico do parlamentar.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>
+              <cpf></cpf>
+              <dataFalecimento></dataFalecimento>
+              <dataNascimento></dataNascimento>
+              <escolaridade></escolaridade>
+              <id>0</id>
+              <municipioNascimento></municipioNascimento>
+              <nomeCivil></nomeCivil>
+              <redeSocial></redeSocial>
+              <sexo></sexo>
+              <ufNascimento></ufNascimento>
+              <ultimoStatus>
+                <condicaoEleitoral></condicaoEleitoral>
+                <data></data>
+                <descricaoStatus></descricaoStatus>
+                <email></email>
+                <gabinete>
+                  <andar></andar>
+                  <email></email>
+                  <nome></nome>
+                  <predio></predio>
+                  <sala></sala>
+                  <telefone></telefone>
+                </gabinete>
+                <id>0</id>
+                <idLegislatura>0</idLegislatura>
+                <nome></nome>
+                <nomeEleitoral></nomeEleitoral>
+                <siglaPartido></siglaPartido>
+                <siglaUf></siglaUf>
+                <situacao></situacao>
+                <uri></uri>
+                <uriPartido></uriPartido>
+                <urlFoto></urlFoto>
+              </ultimoStatus>
+              <uri></uri>
+              <urlWebsite></urlWebsite>
+            </dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: " Retorna os dados cadastrais de um parlamentar identificado por `{id}` que, em algum momento da história e por qualquer período, entrou em exercício na Câmara."

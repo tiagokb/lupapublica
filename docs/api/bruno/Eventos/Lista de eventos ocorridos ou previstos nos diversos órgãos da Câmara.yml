@@ -1,0 +1,983 @@
+info:
+  name: Lista de eventos ocorridos ou previstos nos diversos órgãos da Câmara
+  type: http
+  seq: 1
+  tags:
+    - Eventos
+
+http:
+  method: GET
+  url: "{{baseUrl}}/eventos"
+  headers:
+    - name: Accept
+      value: application/json, application/xml
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: query
+      description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+      disabled: true
+    - name: codTipoEvento
+      value: ""
+      type: query
+      description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+      disabled: true
+    - name: codSituacao
+      value: ""
+      type: query
+      description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+      disabled: true
+    - name: codTipoOrgao
+      value: ""
+      type: query
+      description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+      disabled: true
+    - name: idOrgao
+      value: ""
+      type: query
+      description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+      disabled: true
+    - name: dataInicio
+      value: ""
+      type: query
+      description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: dataFim
+      value: ""
+      type: query
+      description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+      disabled: true
+    - name: horaInicio
+      value: ""
+      type: query
+      description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+      disabled: true
+    - name: horaFim
+      value: ""
+      type: query
+      description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+      disabled: true
+    - name: pagina
+      value: ""
+      type: query
+      description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+      disabled: true
+    - name: itens
+      value: ""
+      type: query
+      description: Número máximo de itens na página que se deseja obter com esta requisição.
+      disabled: true
+    - name: ordem
+      value: ASC
+      type: query
+      description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+    - name: ordenarPor
+      value: dataHoraInicio
+      type: query
+      description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/eventos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+          disabled: true
+        - name: codTipoEvento
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+          disabled: true
+        - name: idOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: horaInicio
+          value: ""
+          type: query
+          description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: horaFim
+          value: ""
+          type: query
+          description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "dataHoraFim": "",
+                "dataHoraInicio": "",
+                "descricao": "",
+                "descricaoTipo": "",
+                "id": 0,
+                "localCamara": {
+                  "andar": "",
+                  "nome": "",
+                  "predio": "",
+                  "sala": ""
+                },
+                "localExterno": "",
+                "orgaos": [
+                  {
+                    "apelido": "",
+                    "codTipoOrgao": 0,
+                    "id": 0,
+                    "nome": "",
+                    "nomePublicacao": "",
+                    "nomeResumido": "",
+                    "sigla": "",
+                    "tipoOrgao": "",
+                    "uri": ""
+                  }
+                ],
+                "situacao": "",
+                "uri": "",
+                "urlRegistro": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/eventos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+          disabled: true
+        - name: codTipoEvento
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+          disabled: true
+        - name: idOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: horaInicio
+          value: ""
+          type: query
+          description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: horaFim
+          value: ""
+          type: query
+          description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 200 Response
+    description: Lista retornada com sucesso
+    request:
+      url: "{{baseUrl}}/eventos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+          disabled: true
+        - name: codTipoEvento
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+          disabled: true
+        - name: idOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: horaInicio
+          value: ""
+          type: query
+          description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: horaFim
+          value: ""
+          type: query
+          description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/eventos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+          disabled: true
+        - name: codTipoEvento
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+          disabled: true
+        - name: idOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: horaInicio
+          value: ""
+          type: query
+          description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: horaFim
+          value: ""
+          type: query
+          description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "dataHoraFim": "",
+                "dataHoraInicio": "",
+                "descricao": "",
+                "descricaoTipo": "",
+                "id": 0,
+                "localCamara": {
+                  "andar": "",
+                  "nome": "",
+                  "predio": "",
+                  "sala": ""
+                },
+                "localExterno": "",
+                "orgaos": [
+                  {
+                    "apelido": "",
+                    "codTipoOrgao": 0,
+                    "id": 0,
+                    "nome": "",
+                    "nomePublicacao": "",
+                    "nomeResumido": "",
+                    "sigla": "",
+                    "tipoOrgao": "",
+                    "uri": ""
+                  }
+                ],
+                "situacao": "",
+                "uri": "",
+                "urlRegistro": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/eventos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+          disabled: true
+        - name: codTipoEvento
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+          disabled: true
+        - name: idOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: horaInicio
+          value: ""
+          type: query
+          description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: horaFim
+          value: ""
+          type: query
+          description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 400 Response
+    description: Requisição inválida
+    request:
+      url: "{{baseUrl}}/eventos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+          disabled: true
+        - name: codTipoEvento
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+          disabled: true
+        - name: idOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: horaInicio
+          value: ""
+          type: query
+          description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: horaFim
+          value: ""
+          type: query
+          description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/eventos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+          disabled: true
+        - name: codTipoEvento
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+          disabled: true
+        - name: idOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: horaInicio
+          value: ""
+          type: query
+          description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: horaFim
+          value: ""
+          type: query
+          description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "dados": [
+              {
+                "dataHoraFim": "",
+                "dataHoraInicio": "",
+                "descricao": "",
+                "descricaoTipo": "",
+                "id": 0,
+                "localCamara": {
+                  "andar": "",
+                  "nome": "",
+                  "predio": "",
+                  "sala": ""
+                },
+                "localExterno": "",
+                "orgaos": [
+                  {
+                    "apelido": "",
+                    "codTipoOrgao": 0,
+                    "id": 0,
+                    "nome": "",
+                    "nomePublicacao": "",
+                    "nomeResumido": "",
+                    "sigla": "",
+                    "tipoOrgao": "",
+                    "uri": ""
+                  }
+                ],
+                "situacao": "",
+                "uri": "",
+                "urlRegistro": ""
+              }
+            ],
+            "links": [
+              {
+                "href": "",
+                "rel": "",
+                "type": ""
+              }
+            ]
+          }
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/eventos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+          disabled: true
+        - name: codTipoEvento
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+          disabled: true
+        - name: idOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: horaInicio
+          value: ""
+          type: query
+          description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: horaFim
+          value: ""
+          type: query
+          description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+  - name: 404 Response
+    description: Não encontrado
+    request:
+      url: "{{baseUrl}}/eventos"
+      method: GET
+      headers:
+        - name: Accept
+          value: application/json, application/xml
+          disabled: true
+      params:
+        - name: id
+          value: ""
+          type: query
+          description: Identificador(es) numérico(s) de um ou mais eventos, separados por vírgulas.
+          disabled: true
+        - name: codTipoEvento
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) do(s) tipo(s) de evento que se deseja obter. Os valores válidos podem ser obtidos por uma requisição a `/referencias/tiposEvento`.
+          disabled: true
+        - name: codSituacao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numéricos de tipo(s) de situação de evento, separados por vírgula. Valores válidos podem ser obtidos em `/referencias/situacoesEvento`.
+          disabled: true
+        - name: codTipoOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de tipo(s) de órgão(s) realizadores dos eventos que se deseja obter, separados por vírgula. Os valores válidos podem ser obtidos em `/referencias/tiposOrgao`.
+          disabled: true
+        - name: idOrgao
+          value: ""
+          type: query
+          description: Um ou mais identificador(es) numérico(s) de órgão(s), separados por vírgula. Os identificadores podem ser obtidos em uma requisição a `/orgaos`.
+          disabled: true
+        - name: dataInicio
+          value: ""
+          type: query
+          description: Data de início de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: dataFim
+          value: ""
+          type: query
+          description: Data de término de um intervalo de tempo, no formato `AAAA-MM-DD`.
+          disabled: true
+        - name: horaInicio
+          value: ""
+          type: query
+          description: Hora inicial de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: horaFim
+          value: ""
+          type: query
+          description: Hora final de um intervalo de tempo, no formato `hh:mm`, em horário de Brasília.
+          disabled: true
+        - name: pagina
+          value: ""
+          type: query
+          description: Número da página de resultados, a partir de 1, que se deseja obter com a requisição, contendo o número de itens definido pelo parâmetro itens. Se omitido, assume o valor 1.
+          disabled: true
+        - name: itens
+          value: ""
+          type: query
+          description: Número máximo de itens na página que se deseja obter com esta requisição.
+          disabled: true
+        - name: ordem
+          value: ASC
+          type: query
+          description: "O sentido da ordenação: `asc` para A a Z ou 0 a 9, e `desc` para Z a A ou 9 a 0."
+        - name: ordenarPor
+          value: dataHoraInicio
+          type: query
+          description: "Nome do campo pelo qual a lista deve ser ordenada: `id`, `dataHoraInicio`, `dataHoraFim`, `descricaoSituacao`, `descricaoTipo` ou `titulo`"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: text/xml
+      body:
+        type: xml
+        data: |-
+          <?xml version="1.0" encoding="UTF-8"?>
+          <root>
+            <dados>[object Object]</dados>
+            <links>[object Object]</links>
+          </root>
+
+docs: |-
+  Retorna uma lista cujos elementos trazem informações básicas sobre eventos dos órgãos legislativos da Câmara, previstos ou já ocorridos, em um certo intervalo de tempo.
+
+  Esse intervalo pode ser configurado pelos parâmetros de data e hora listados abaixo. Se nenhum for passado, são listados eventos dos cinco dias anteriores, dos cinco dias seguintes e do próprio dia em que é feita a requisição.
